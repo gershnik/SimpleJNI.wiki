@@ -55,16 +55,12 @@ staticLongField.set(env, val + 1);
 
 ```
 Notes:
+
 1. `java_class<jSomething>` represent a Java class object. It is required for initialization of any method or field object. See [[Representing Java Classes]] for more details.
-
 2. If you have made a mistake in the method type declaration (say it really returns a `jint` rather than `jboolean`) or mistyped method name the constructor of method/field object will fail with an exception at runtime.
-
 3. For all methods and fields except Java constructors, the last argument in their constructor calls above is the simple Java name of the method/field. You don't need to know anything about (Ljava.lang.String;J)B or whatever the magic incantation is in this case. There is no need to pass any name to the `java_constructor`'s constructor. The name of the Java constructor method is pre-defined and fixed so you don't need to know it or care.
-
 4. If you make a mistake and try to pass wrong arguments to method calls they simply won't compile. Your IDE will also likely be able to auto-complete the calls for you.
-
 5. The return type of any SmJNI methods that returns Java objects (like the constructor above) is a smart reference. See [[Smart References]] for more details.
-
 6. Unlike in raw JNI you do not need need to pass class object every time you invoke a static method, a constructor or access a static field. This removes a source of potential errors where one class is used to resolve the method and another to invoke it. You do need to pass class to a non-virtual instance method call - the whole point of this one is to invoke it on a specific class.
 
 #### Types allowed in method/field declarations

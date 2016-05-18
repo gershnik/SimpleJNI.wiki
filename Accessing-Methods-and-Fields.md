@@ -1,5 +1,7 @@
 Unless you are doing something very simple with your JNI code you will need to call Java methods and access Java fields from C++. SmJNI wraps raw JNI's jmethodID and jfieldID and the horrible API that uses them in clean type-safe wrappers. These are called method and field objects. There are slightly different types for instance methods, static methods and constructors. Similarly there are different type for instance and static fields. All of these are described below
 
+### Methods
+
 #### Instance methods
 You declare instance methods like this
 ```
@@ -85,4 +87,48 @@ auto obj = ctor(env, str, 7);
 
 Note that there is no need to pass any name to the `java_constructor`'s constructor. The name of the Java constructor method is pre-defined and fixed so you don't need to know it or care. Also note that just like with static methods there is no need to pass class object to constructor invocation.
 
- 
+### Fields
+Fields are essentially a pair of get/set methods that don't have any extra parameters. They are handled in a similar manner
+
+#### Instance fields
+You declare instance fields like this
+```
+java_field<FieldType, ThisType>
+```
+For example:
+```java
+class Something
+{
+    long m_longField;
+}
+```
+```cpp
+JNIEnv * env = ...;
+java_class<jSomething> cls = ...;
+java_field<jlong, jSomething> longField(env, cls, "m_longField");
+
+jSomething obj = ...;
+jlong val = longField.get(env, obj);
+longField.set(env, obj, val + 1);
+```
+
+#### Static fields
+You declare static fields like this
+```
+java_static_field<FieldType>
+```
+For example:
+```java
+class Something
+{
+    static long s_longField;
+}
+```
+```cpp
+JNIEnv * env = ...;
+java_class<jSomething> cls = ...;
+java_static_field<jlong> staticLongField(env, cls, "s_longField");
+jlong val = staticLongField.get(env);
+staticLongField.set(env, val + 1);
+```
+

@@ -46,6 +46,7 @@ In order to register a native method using SmJNI you will need to
     registration.add_static_method("staticMethod", staticMethod);
     registration.perform(env, cls);
     ```
+   Note that as usual with SmJNI registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
 
 Similar to other reasons given in [[Representing Java Classes]] it is usually advantageous to perform the registration together with all other Java resolving from within `JNI_OnLoad`. You can accomplish this by putting the registration code into the constructor of the C++ representation class. The representation class also provides a good scope to put the native implementations in. For the example above
 
@@ -73,5 +74,58 @@ jboolean ClassOfSomething::staticMethod(JNIEnv * env, jclass cls, jint i, jMap m
 {
     //implementation
 }
-
 ```
+
+### Dealing with overloads
+
+`java_registration` deals with overloads transparently on the Java side but if you overload C++ *implementations* you will need to manually disambiguate them. Consider the following Java class
+```java
+class Something
+{
+    native void method();
+    native void method(int i);
+    static native void method(float f);
+}
+```
+On the C++ side you can use different names like this
+```cpp
+class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
+{
+    ClassOfSomething(JNIEnv * env):
+        simple_java_class(env)
+    {
+        java_registration<jSomething> registration;
+        registration.add_instance_method("method", instanceMethod1);
+        registration.add_instance_method("method", instanceMethod2);
+        registration.add_static_method("method", staticMethod);
+        registration.perform(env, *this);
+    } 
+
+    static void instanceMethod1(JNIEnv * env, jSomething obj);
+    static void instanceMethod2(JNIEnv * env, jSomething obj, jint);
+    static void staticMethod(JNIEnv * env, jclass cls, jfloat);
+};
+```
+Note that Java name given in registration is the same. SmJNI figures out which Java method to use from your C++ method signature.
+If you overload C++ methods too you will get a compilation error since C++ doesn't know which `method` you meant to pass on its own
+```cpp
+class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
+{
+    ClassOfSomething(JNIEnv * env):
+        simple_java_class(env)
+    {
+        java_registration<jSomething> registration;
+        //This won't compile!!!
+        registration.add_instance_method("method", method);
+        registration.add_instance_method("method", method);
+        registration.add_static_method("method", method);
+        registration.perform(env, *this);
+    } 
+
+    static void method(JNIEnv * env, jSomething obj);
+    static void method(JNIEnv * env, jSomething obj, jint);
+    static void method(JNIEnv * env, jclass cls, jfloat);
+};
+```
+You will need to manually disambiguate function pointers which is exceedingly unpleasant in C++. Best practice is to simply use different names and not to deal with this issue. 
+

@@ -3,3 +3,5 @@
 **[[Accessing Methods and Fields]]**
 
 **[[Representing Java Classes]]**
+
+**[[Implementing Native Methods]]**

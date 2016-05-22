@@ -5,3 +5,5 @@
 **[[Representing Java Classes]]**
 
 **[[Implementing Native Methods]]**
+
+**[[Smart References]]**

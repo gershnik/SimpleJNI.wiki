@@ -11,3 +11,4 @@ This is work in progress. Currently available:
 **[[Error Handling]]**  
 **[[Obtaining JNIEnv]]**  
 **[[Initialization]]**  
+**[[Strings]]**  

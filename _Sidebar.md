@@ -1,9 +1,7 @@
-**[[Declaring Java Types]]**
- 
-**[[Accessing Methods and Fields]]**
-
-**[[Representing Java Classes]]**
-
-**[[Implementing Native Methods]]**
-
-**[[Smart References]]**
+* User's Guide  
+**[[Declaring Java Types]]**  
+**[[Accessing Methods and Fields]]**  
+**[[Representing Java Classes]]**  
+**[[Implementing Native Methods]]**  
+**[[Smart References]]**  
+**[[Error Handling]]**  

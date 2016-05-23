@@ -10,3 +10,4 @@ This is work in progress. Currently available:
 **[[Smart References]]**  
 **[[Error Handling]]**  
 **[[Obtaining JNIEnv]]**  
+**[[Initialization]]**  

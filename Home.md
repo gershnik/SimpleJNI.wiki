@@ -9,3 +9,4 @@ This is work in progress. Currently available:
 **[[Implementing Native Methods]]**  
 **[[Smart References]]**  
 **[[Error Handling]]**  
+**[[Obtaining JNIEnv]]**  

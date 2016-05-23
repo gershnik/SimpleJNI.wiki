@@ -1,0 +1,39 @@
+Passing strings between C++ code and Java using JNI is very tricky to get right. SmJNI tries to make it easy and straightforward while avoiding common problems. 
+The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SmJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
+In SmJNI you operate on Java strings like on any other Java object using `string` JNI type. A helper class `java_string` exposes various utility methods that cover all the necessary operations.
+You can create a Java string from C++ data in two ways
+```cpp
+JNIEnv * env = ...;
+//From UTF-8 string
+local_java_ref<jstring> str1 = java_string::create(env, "abcd");
+//From UTF-16 string
+local_java_ref<jstring> str2 = java_string::create(env, static_cast<const char *>(u"abcd"), 4);
+```
+When having a Java string object you can obtain its length and copy its characters as follows
+```cpp
+string str = ...;
+jsize len = java_string::get_length(env, str);
+std::vector<jchar> buffer(len);
+if (len)
+    java_string::get_region(env, str, 0, len, &buffer[0])
+```
+
+SmJNI **does not support** usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars`. This is a deliberate decision. It is possible, of course to write a simple RAII wrapper for those but their use is rarely a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `GetStringChars` is read-only. In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one given above - make your own buffer and copy into it.
+
+### UTF conversions
+
+Since SmJNI itself and its users often need to convert between UTF-8, UTF-16 and UTF-32 and there is no standard C++ facility that does so, (well, not without a huge overhead), SmJNI includes simple conversion algorithms
+```cpp
+template<typename InIt, typename Out>
+Out utf32_to_utf16(InIt first, InIt last, Out dest);
+template<typename InIt, typename OutIt>
+OutIt utf16_to_utf32(InIt first, InIt last, OutIt dest);
+template<typename InIt, typename Out>
+Out utf8_to_utf16(InIt first, InIt last, Out dest);
+template<typename InIt, typename OutIt>
+OutIt utf16_to_utf8(InIt first, InIt last, OutIt dest);
+```
+
+These *never fail*. If a conversion cannot be made the replace invalid characters with U+FFFD and continue as much as possible. This might not be the right behavior in security sensitive context so if that is important to you please
+1. Do not use these algorithms in such context and
+2. Do not use `java_string` methods accepting UTF-8. Use the ones that take `jchar`s and perform conversions yourself using security-tuned conversion library.

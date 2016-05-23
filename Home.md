@@ -7,5 +7,5 @@ This is work in progress. Currently available:
 **[[Accessing Methods and Fields]]**  
 **[[Representing Java Classes]]**  
 **[[Implementing Native Methods]]**  
-**[[Smart References]]** 
+**[[Smart References]]**  
 **[[Error Handling]]**  

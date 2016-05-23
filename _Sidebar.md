@@ -1,5 +1,5 @@
 * **[[Building]]**
-* User's Guide  
+* **[[User's Guide]]**  
 **[[Declaring Java Types]]**  
 **[[Accessing Methods and Fields]]**  
 **[[Representing Java Classes]]**  

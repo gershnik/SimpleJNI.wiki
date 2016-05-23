@@ -8,3 +8,4 @@ This is work in progress. Currently available:
 **[[Representing Java Classes]]**  
 **[[Implementing Native Methods]]**  
 **[[Smart References]]** 
+**[[Error Handling]]**  

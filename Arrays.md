@@ -8,17 +8,17 @@ You can create a new Java array as follows
 ```cpp
 JNIEnv * env = ...;
 //Primitive type. Create int[25]
-local_java_ref<jintArray> intArray = java_array<jintArray>::create(env, 25);
+local_java_ref<jintArray> intArray = create_java_array<jintArray>(env, 25);
 
 //Object type. Create Something[25] initialized to null
 const auto & classOfSomething = java_classes::get<ClassOfSomething>();
-local_java_ref<jSomethingArray> somethingArray = java_array<jSomethingArray>::create(env, classOfSomething, 25, nullptr);
+local_java_ref<jSomethingArray> somethingArray = create_java_array<jSomethingArray>(env, classOfSomething, 25, nullptr);
 ```
 
 You access elements of Java arrays using `java_array<T>::access` class that present STL-compatible interface. For primitive types
 
 ```cpp
-java_array<jintArray>::access elements(env, intArray.c_ptr());
+java_array_access elements(env, intArray.c_ptr());
 
 jsize size = elements.size();
 jint x = elements[3];
@@ -52,10 +52,10 @@ The second argument: `done` maps to JNI's flags as follows
 * false: JNI_COMMIT. Copy back the content but do not destroy the `access` object
 If `commit()` is not called the destruct will release the elements with `JNI_ABORT` flag.
 
-For object type you also use `java_array::access<T>` object but elements are accessed one by one and there is no `commit()` method.
+For object type you also use `java_array_access<T>` object but elements are accessed one by one and there is no `commit()` method.
 
 ```cpp
-java_array<jSomethingArray>::access elements(env, somethingArray.c_ptr());
+java_array_access elements(env, somethingArray.c_ptr());
 
 jsize size = elements.size();
 local_java_ref<jSomething> x = elements[3];

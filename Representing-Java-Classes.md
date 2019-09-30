@@ -1,28 +1,45 @@
-Once you declared Java *types* as is explained in [[Declaring Java Types]] you will need to use the corresponding Java "class object" (represented by the `jclass` type in raw JNI). Following the SmJNI philosophy there are multiple ways of doing so from very low level (barely above raw JNI) to a very high. At the simplest level you can do this
+Once you declared Java *types* as is explained in [[Declaring Java Types]] you will need to use the corresponding Java "class object" (represented by the `jclass` type in raw JNI). 
+First of all here is how to get a smart reference to jclass 
 
 ```cpp
 JNIEnv * env = ...;
 
-//Method 1. Exact equivalent of JNI's FindClass. Returns null-like object on failure
-java_class<jSomething> cls = java_class<jSomething>::find(env);
+//Exact equivalent of JNI's FindClass. Returns null pointer on failure
+local_java_ref<jclass> cls = java_runtime::find_class<jSomething>(env);
 if (cls)
 {
     ...
 }
 
-//Method 2. Recommended if you want simple loading. This will throw exception on failure
-java_class<jSomething> cls = java_runtime::find_class<jSomething>(env);
+//Exact equivalent of JNI's FindClass. Throws on failure and never returns null. 
+local_java_ref<jclass> cls = java_runtime::get_class<jSomething>(env);
+```
 
-//Method 3. Advanced. Load using your own custom way of loading things
+This reference can be used to initialize `java_class<jSomething>` wrapper like this
+
+```cpp
+
+//Method 3. Recommended if you want simple loading. This creates a java_class wrapper 
+java_class<jSomething> cls(env, [] (JNIEnv * env) {
+    java_runtime::get_class<jSomething>(env)
+});
+
+```
+
+If your class comes from some custom loading method you can 
+
+```cpp
 java_class<jSomething> cls(env, [] (JNIEnv * env) {
     //Load class here using your custom way
-    return ...jclass object...;
+    return ...local_java_ref<jclass> object...;
 });
 
 ```
 Note that you don't need to pass any class names in. You already declared what the class name is when you defined `jSomething`. 
+Also note that the loading code is passed to `java_class` constructor as a lambda. The lambda will be invoked only if the class *needs* to be loaded and the constructor cannot fetch it more efficiently. 
+All instances of `java_class<T>` share the same `jclass` pointer. As long as one instance of `java_class<T>` exists all newly created ones will be able to reuse the previously loaded one.
 
-Unless you are doing something one time accessing classes this way is wasteful and inefficient, however. You will spend time locating the class object every time this code is run. If you made a mistake you will only discover it *when* this code is run which might be a rare or hard to reproduce scenario. A better approach in almost all cases is to use *early binding*. This essentially mimics how native dynamic libraries are loaded by the OS loader. Everything is located and hooked up at once in `JNI_OnLoad` call. Let's use this approach for `jSomething` and `jSomethingElse`.
+Unless you are doing something one time accessing classes on-demand as shown above is problematic, however. You risk spending time locating the class object every time this code is run. If you made a mistake you will only discover it *when* this code is run which might be a rare or hard to reproduce scenario. A better approach in almost all cases is to use *early binding*. This essentially mimics how native dynamic libraries are loaded by the OS loader. Everything is located and hooked up at once in `JNI_OnLoad` call. Let's use this approach for `jSomething` and `jSomethingElse`.
 
 ```cpp
 //Declare designated types to represent each class object
@@ -109,7 +126,7 @@ void JNICALL ClassOfSomething::nativeMethod(JNIEnv * env, jSomething self)
 When `java_classes` type is initialized the constructor of `ClassOfSomething` will run, locating the class object, resolving `javaMethod` and registering `nativeMethod` implementation. If any of these will fail an exception will be reported there and then. If all succeed you will be able to easily access the class and all Java methods anywhere in your native code without any more runtime lookups.
 More details about implementing native Java methods and registering them can be found in [[Implementing Native Methods]]. 
 
-Also note that the structure of `ClassOfSomething` is extremely regular corresponding in a straightforward manner to declaration of the Java class `Something` it represents. This makes it easy to write for any Java class you need in your code. In the future it will be possible to create a tool that will generate C++ representation classes automatically from Java declarations.
+Also note that the structure of `ClassOfSomething` is extremely regular corresponding in a straightforward manner to declaration of the Java class `Something` it represents. This makes it easy to write for any Java class you need in your code. SmJNI provides a tool - JniGen to automatically generate code like this from annotations on your Java classes.
 
 
 

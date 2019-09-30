@@ -7,3 +7,4 @@ It operates as follows:
 * If the thread already has `JNIEnv` attached it will be returned. 
 * Otherwise the thread is attached to Java *as daemon* and the resulting `JNIEnv*` is returned.  
     Why attach as daemon? The expectation that if you call this method to obtain `JNIEnv` from a non-Java thread you are unlikely to wish it to be joinable from Java. If you *do* want to manually add a non daemon native thread to Java you should manually do so deliberately, not as a side effect of obtaining `JNIEnv`
+    Note that **the thread will be automatically detached on its exit if it was attached by SmJNI****. You do not need to add any special handling of your own to do so. 

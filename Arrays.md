@@ -8,11 +8,11 @@ You can create a new Java array as follows
 ```cpp
 JNIEnv * env = ...;
 //Primitive type. Create int[25]
-local_java_ref<jintArray> intArray = create_java_array<jint>(env, 25);
+local_java_ref<jintArray> intArray = java_array_create<jint>(env, 25);
 
 //Object type. Create Something[25] initialized to null
 const auto & classOfSomething = java_classes::get<ClassOfSomething>();
-local_java_ref<jSomethingArray> somethingArray = create_java_array(env, classOfSomething, 25, nullptr);
+local_java_ref<jSomethingArray> somethingArray = java_array_create(env, classOfSomething, 25, nullptr);
 ```
 
 You access elements of Java arrays using `java_array_access` class that present STL-compatible interface. For primitive types

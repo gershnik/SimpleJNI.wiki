@@ -4,21 +4,40 @@ In SmJNI you operate on Java strings like on any other Java object using `string
 You can create a Java string from C++ data in two ways
 ```cpp
 JNIEnv * env = ...;
-//From UTF-8 string
-local_java_ref<jstring> str1 = java_string::create(env, "abcd");
+//From UTF-8 C string
+local_java_ref<jstring> str1 = java_string_create(env, "abcd");
+//From UTF-8 C++ string
+local_java_ref<jstring> str1 = java_string_create(env, std::string("abcd"));
 //From UTF-16 string
-local_java_ref<jstring> str2 = java_string::create(env, static_cast<const char *>(u"abcd"), 4);
+local_java_ref<jstring> str2 = java_string_create(env, static_cast<const jchar *>(u"abcd"), 4);
 ```
 When having a Java string object you can obtain its length and copy its characters as follows
 ```cpp
 string str = ...;
-jsize len = java_string::get_length(env, str);
+jsize len = java_string_get_length(env, str);
 std::vector<jchar> buffer(len);
 if (len)
-    java_string::get_region(env, str, 0, len, &buffer[0])
+    java_string_get_region(env, str, 0, len, &buffer[0])
 ```
 
-SmJNI **does not support** usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars`. This is a deliberate decision. It is possible, of course to write a simple RAII wrapper for those but their use is rarely a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `GetStringChars` is read-only. In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one given above - make your own buffer and copy into it.
+SmJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars` via a `java_string_access` RAII wrapper. 
+```cpp
+auto str = java_string_create(env, "hello");
+java_string_access access(env, str);
+for(jsize i = 0, count = access.size(); i < count; ++i)
+    char c = access[I];
+
+std::copy(access.begin(), access.end(), ...somewhere...);
+
+```
+However, usage of `java_string_create` is rarely a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `java_string_access` is read-only (remember, Java strings are immutable). In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one that uses `java_string_get_region` - make your own buffer and copy into it.
+
+Finally, because it is so common there is a helper that converts a Java string to std::string (in UTF-8 encoding)
+
+```cpp
+auto str = java_string_create(env, "hello");
+std::string cpp_string = java_string_to_cpp(env, str);
+```
 
 ### UTF conversions
 

@@ -2,3 +2,5 @@ Using SmJNI in your C++ code solves many problems - type safety, RAII, need to l
 The JniGen code generator solves this issue by generating necessary boilerplate C++ code from Java automatically. It relies on [Java annotations](https://en.wikipedia.org/wiki/Java_annotation) and an [annotation processor](https://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/Processor.html). 
 
 The following pages describe how to set it up and use it. 
+
+**[[Integrating JniGen]]**

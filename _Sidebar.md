@@ -11,7 +11,7 @@
 **[[Strings]]**  
 **[[Arrays]]**  
 * **[[JniGen Code Generator]]** 
-**[[Integrating JniGen]]** 
+**[[Integrating JniGen]]**  
 **[[Annotations]]** 
 **[[Processor Options]]** 
 

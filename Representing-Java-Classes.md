@@ -18,15 +18,13 @@ local_java_ref<jclass> cls = java_runtime::get_class<jSomething>(env);
 This reference can be used to initialize `java_class<jSomething>` wrapper like this
 
 ```cpp
-
-//Method 3. Recommended if you want simple loading. This creates a java_class wrapper 
 java_class<jSomething> cls(env, [] (JNIEnv * env) {
     java_runtime::get_class<jSomething>(env)
 });
 
 ```
 
-If your class comes from some custom loading method you can 
+If your class comes from some custom loading method you can do something else in the lambda
 
 ```cpp
 java_class<jSomething> cls(env, [] (JNIEnv * env) {

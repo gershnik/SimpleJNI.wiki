@@ -78,7 +78,21 @@ If you ever need to call an instance `@CalledByNative` method non-virtually you 
 ### Preventing code elimination
 
 If you use ProGuard or built-in Android code minifier they will usually strip Java methods called *only* from C++ as unused. After all these tools cannot 'see inside' C++ code. Your code, then, will mysteriously fail at runtime because classes and methods C++ expects to find are not there.
-The `@ExposeToNative` and `@CalledByNative` annotations provide an easy way to avoid this. Just tell the ProGuard to keep entities annotated with them.
+The `@ExposeToNative` and `@CalledByNative` annotations provide an easy way to avoid this. Just tell the ProGuard to keep entities annotated with them. Something like
+
+```proguard
+-keepclasseswithmembers class * {
+   @smjni.jnigen.CalledByNative <methods>;
+}
+
+-keepclasseswithmembers class * {
+   @smjni.jnigen.CalledByNative <fields>;
+}
+
+-keepclasseswithmembers class * {
+    native <methods>;
+}
+```
 
 ### Suppressing IDE/Lint warnings
 

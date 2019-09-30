@@ -1,4 +1,4 @@
-You control JniGen output via two annotations: @ExposedToNative, which tells it which classes to process and @CalledByNative, which controls which class members to expose.
+You control JniGen output via two annotations: `@ExposedToNative`, which tells it which classes to process and `@CalledByNative`, which controls which class members to expose.
 
 ## @ExposedToNative
 

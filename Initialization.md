@@ -72,6 +72,7 @@ The example above uses Android's `__android_log_print` for failure logging. Subs
 
 When you load Java VM from native code yourself the flow is similar to the one above. Your loading will produce `JavaVM *` that you can use as above. The only difference is that there is no Java code above to report exception so you are probably better off doing uniform error handling.
 
+```cpp
 JavaVM * vm = ...;
 try
 {
@@ -88,4 +89,4 @@ catch(std::exception & ex)
     fprintf(stderr, "%s\n", ex.what());
     abort();
 }
-
+```

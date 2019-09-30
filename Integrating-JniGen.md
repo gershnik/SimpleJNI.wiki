@@ -99,7 +99,7 @@ tasks.whenTaskAdded { theTask ->
 
 ```
 
-Plain Java
+### Plain Java
 
 ```groovy
 

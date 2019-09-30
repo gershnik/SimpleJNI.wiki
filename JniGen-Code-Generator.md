@@ -4,4 +4,5 @@ The JniGen code generator solves this issue by generating necessary boilerplate 
 The following pages describe how to set it up and use it. 
 
 **[[Integrating JniGen]]**<br />
-**[[Annotations]]**
+**[[Annotations]]**<br />
+**[[Processor Options]]**<br />

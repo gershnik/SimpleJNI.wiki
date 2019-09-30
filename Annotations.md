@@ -14,7 +14,9 @@ When this annotation is placed on the class (let's call it `SomeClass`) the foll
   - The native methods will be declared as static methods of this class for you to implement. Thus, if you forget to implement them or their signature changes on Java side you will get a compile/link time error. 
   - The members annotated with `@CalledByNative` will produce member functions with appropriate signatures as described below.
 
-  Again, the annotation processor will do the 'right thing' generating all the boilerplate code for you. The class declaration will be put into a separate header file (named `SomeClass_class.h` by default)
+  Again, the annotation processor will do the 'right thing' generating all the boilerplate code for you. The class declaration will be put into a separate header file (named `SomeClass_class.h` by default).
+
+  **Important note** For any element annotated with `@CalledByNative` all the types in its declaration (return type and argument types) must be either standard Java types (primitive types, Object or String) or themselves annotated with `@ExposeToNative`. Otherwise you will get an error during processing. What should you do if you have a type from external library you cannot annotate? See [[Processor Options]] page for info about how to handle this situation. 
 
 - Finally for all the headers for class types generated above will be included from a file named `all_classes.h` This header will also define a macro `JNIGEN_ALL_GENERATED_CLASSES` which is a comma separated list of all the generated class names. This macro can be used as template parameters to `java_class_table` if you use it.
 

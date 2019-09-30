@@ -42,13 +42,13 @@ jstring str = ...;
 //Now let's call methods and access fields. See note 4
 
 auto obj = ctor(env, str, 42); //See notes 5 and 6
-jboolean res = someMethod(env, obj.c_ptr(), str, 7);
+jboolean res = someMethod(env, obj, str, 7);
 res = someStaticMethod(env, str, 7);
 //non-virtual call. Need to specify class here
-res = someMethod.call_non_virtual(env, obj.c_ptr(), cls.c_ptr(), str, 7); 
+res = someMethod.call_non_virtual(env, obj, cls, str, 7); 
 
 jlong val = longField.get(env, obj);
-longField.set(env, obj.c_ptr(), val + 1);
+longField.set(env, obj, val + 1);
 
 val = staticLongField.get(env);
 staticLongField.set(env, val + 1);

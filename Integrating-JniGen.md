@@ -45,13 +45,6 @@ def JNIGEN_OUTPUT_LIST_NAME = "outputs.txt"
 
 android {
 
-    //Use libraryVariants if you are building a library
-    applicationVariants.all {
-        //This tells Gradle about outputs from annotation processor so it knows to run compilation
-        //if it is missing
-        javaCompileProvider.get().outputs.file("$JNIGEN_GENERATED_PATH/$JNIGEN_OUTPUT_LIST_NAME")
-    }
-
     javaCompileOptions {
         annotationProcessorOptions {
             arguments = [
@@ -63,6 +56,30 @@ android {
                     ].join(";").toString()
             ]
         }
+    }
+}
+
+//Use libraryVariants if you are building a library
+android.applicationVariants.all { variant ->
+    variant.javaCompileProvider.get().outputs.upToDateWhen {
+        //This makes Gradle rebuild Java compilation (and so run annotation processor)
+        //when any of the generated files are missing
+
+        def outputList = file("$JNIGEN_GENERATED_PATH/$JNIGEN_OUTPUT_LIST_NAME")
+        if (!outputList.exists()) {
+            return false
+        }
+
+        def eachPresent = true
+        outputList.eachLine { line ->
+            if (!file("$JNIGEN_GENERATED_PATH/$line").exists()) {
+                eachPresent = false
+            }
+        }
+        if (!eachPresent)
+            return false
+
+        return true
     }
 }
 

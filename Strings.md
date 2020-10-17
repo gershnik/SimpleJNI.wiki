@@ -25,7 +25,7 @@ SmJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseStrin
 auto str = java_string_create(env, "hello");
 java_string_access access(env, str);
 for(jsize i = 0, count = access.size(); i < count; ++i)
-    char c = access[I];
+    char c = access[i];
 
 std::copy(access.begin(), access.end(), ...somewhere...);
 

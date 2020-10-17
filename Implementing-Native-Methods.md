@@ -36,17 +36,17 @@ In order to register a native method using SmJNI you will need to
     jboolean staticMethod(JNIEnv * env, jclass cls, jint i, jMap m);
     ```
 3. Obtain a `java_class<type>` instance for the type your methods belong to somehow. See [[Representing Java Classes]] for various ways to do so.
-4. Use `java_registration` class instance to register C++ methods. For the example above you would do something like this
+4. Register C++ methods. For the example above you would do something like this
     
     ```cpp
     java_class<jSomething> cls = ...;
 
-    java_registration<jSomething> registration;
-    registration.add_instance_method("instanceMethod", instanceMethod);
-    registration.add_static_method("staticMethod", staticMethod);
-    registration.perform(env, cls);
+    cls.register_natives(env, {
+        bind_native("instanceMethod", instanceMethod),
+        bind_native("staticMethod", staticMethod)
+    });
     ```
-   Note that as usual with SmJNI registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
+   Note that, as usual with SmJNI, registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
 
 Similar to other reasons given in [[Representing Java Classes]] it is usually advantageous to perform the registration together with all other Java resolving from within `JNI_OnLoad`. You can accomplish this by putting the registration code into the constructor of the C++ representation class. The representation class also provides a good scope to put the native implementations in. For the example above
 
@@ -56,10 +56,10 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
     ClassOfSomething(JNIEnv * env):
         simple_java_class(env)
     {
-        java_registration<jSomething> registration;
-        registration.add_instance_method("instanceMethod", instanceMethod);
-        registration.add_static_method("staticMethod", staticMethod);
-        registration.perform(env, *this);
+        register_natives(env, {
+            bind_native("instanceMethod", instanceMethod),
+            bind_native("staticMethod", staticMethod)
+        });
     } 
 
     static jboolean instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m);
@@ -78,7 +78,7 @@ jboolean ClassOfSomething::staticMethod(JNIEnv * env, jclass cls, jint i, jMap m
 
 ### Dealing with overloads
 
-`java_registration` deals with overloads transparently on the Java side but if you overload C++ *implementations* you will need to manually disambiguate them. Consider the following Java class
+`register_natives` deals with overloads transparently on the Java side but if you overload C++ *implementations* you might want to manually disambiguate them. Consider the following Java class
 ```java
 class Something
 {
@@ -94,11 +94,11 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
     ClassOfSomething(JNIEnv * env):
         simple_java_class(env)
     {
-        java_registration<jSomething> registration;
-        registration.add_instance_method("method", instanceMethod1);
-        registration.add_instance_method("method", instanceMethod2);
-        registration.add_static_method("method", staticMethod);
-        registration.perform(env, *this);
+        register_natives(env, {
+            bind_native("method", instanceMethod1);
+            bind_native("method", instanceMethod2);
+            bind_native("method", staticMethod);
+        });
     } 
 
     static void instanceMethod1(JNIEnv * env, jSomething obj);
@@ -107,19 +107,18 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
 };
 ```
 Note that Java name given in registration is the same. SmJNI figures out which Java method to use from your C++ method signature.
-If you overload C++ methods too you will get a compilation error since C++ doesn't know which `method` you meant to pass on its own
+If you overload C++ methods too you will get a compilation error since C++ doesn't know which `method` you meant to pass on its own. You will need to manually disambiguate function pointers which is exceedingly unpleasant in C++. Here is what the casts would look like
 ```cpp
 class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
 {
     ClassOfSomething(JNIEnv * env):
         simple_java_class(env)
     {
-        java_registration<jSomething> registration;
-        //This won't compile!!!
-        registration.add_instance_method("method", method);
-        registration.add_instance_method("method", method);
-        registration.add_static_method("method", method);
-        registration.perform(env, *this);
+        register_natives(env, {
+            bind_native("method", (void (*)(JNIEnv *, jSomething))(method));
+            bind_native("method", (void (*)(JNIEnv *, jSomething, jint))(method));
+            bind_native("method", (void (*)(JNIEnv *, jclass, jfloat))(method));
+        });
     } 
 
     static void method(JNIEnv * env, jSomething obj);
@@ -127,5 +126,5 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
     static void method(JNIEnv * env, jclass cls, jfloat);
 };
 ```
-You will need to manually disambiguate function pointers which is exceedingly unpleasant in C++. Best practice is to simply use different names and not to deal with this issue. 
+ Best practice is to simply use different names and not to deal with this issue. 
 

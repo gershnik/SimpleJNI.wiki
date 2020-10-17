@@ -95,15 +95,15 @@ In order to obtain smart references from raw ones you can use the following call
 ```cpp
 
 template<typename T>
-auto_java_ref<T> jauto(T ptr);
+auto_java_ref<T> jauto(T ptr) noexcept;
 
 //Creates a new local reference.    
 template<typename T>
-local_java_ref<T> jref(JNIEnv * env, T ptr);
+local_java_ref<T> jref(JNIEnv * env, T ptr) noexcept;
 
 //Attaches an object to an existing local reference.
 template<typename T>
-local_java_ref<T> jattach(JNIEnv * env, T ptr);
+local_java_ref<T> jattach(JNIEnv * env, T ptr) noexcept;
 
 //Creates a new global reference.    
 template<typename T>

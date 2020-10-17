@@ -33,7 +33,7 @@ DEFINE_JAVA_CONVERSION(jHashMap, jMap);
 The order of arguments isn't important. It simply allows conversion both ways using `jstatic_cast`(note the j!) method or automatically for smart pointers.
 ```cpp
 jMap jm = ...;
-jHashMap jhm = static_cast<jHashMap>(jm);
+jHashMap jhm = jstatic_cast<jHashMap>(jm);
 
 local_java_ref<jMap> lrm = ...;
 local_java_ref<jHashMap> lrhm = lrm; //succeeds with no casts

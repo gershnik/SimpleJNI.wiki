@@ -78,6 +78,8 @@ const auto & cls = java_classes::get<ClassOfSomething>();
 ```
 In addition to convenience the power of this approach comes from the fact that you can also store and initialize methods and fields objects in the custom classes as well as register your native methods implementation. Consider the following Java class.
 ```java
+package com.mystuff;
+
 class Something
 {
     void javaMethod();
@@ -94,9 +96,9 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
         simple_java_class(env),
         javaMethod(env, *this, "javaMethod")
     {
-        java_registration<jSomething> registration;
-        registration.add_instance_method("nativeMethod", nativeMethod);
-        registration.perform(env, *this);
+        register_natives(env, {
+            bind_native("nativeMethod", nativeMethod)
+        });
     } 
 
     static void JNICALL nativeMethod(JNIEnv * env, jSomething self);

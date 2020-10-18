@@ -9,7 +9,7 @@
 **[[Obtaining JNIEnv]]**  
 **[[Initialization]]**  
 **[[Strings]]**  
-**[[Arrays]]**
+**[[Arrays]]**  
 **[[Direct Buffers]]**  
 * **[[JniGen Code Generator]]**  
 **[[Integrating JniGen]]**  

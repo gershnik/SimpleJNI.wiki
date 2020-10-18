@@ -11,6 +11,7 @@
 **[[Strings]]**  
 **[[Arrays]]**  
 **[[Direct Buffers]]**  
+**[[Booleans]]**  
 * **[[JniGen Code Generator]]**  
 **[[Integrating JniGen]]**  
 **[[Annotations]]**  

@@ -12,6 +12,7 @@
 **[[Arrays]]**  
 **[[Direct Buffers]]**  
 **[[Booleans]]**  
+**[[Sizes]]**  
 * **[[JniGen Code Generator]]**  
 **[[Integrating JniGen]]**  
 **[[Annotations]]**  

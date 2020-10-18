@@ -1,4 +1,4 @@
-One of the common mistakes when dealing with Java `boolean` type in JNI is to assume that they are equivalent to C++ `bool` values: `true` or `false` or simply 1 and 0. This is not necessarily correct. Depending on JVM you are using Java `true` can be represented as some other non 0 value instead of 1. One possibility that is know to exist is -1.
+One of the common mistakes when dealing with Java `boolean` type in JNI is to assume that they are equivalent to C++ `bool` values: `true` or `false` or simply 1 and 0. This is not necessarily correct. Depending on JVM you are using Java `true` can be represented as some other non 0 value instead of 1. One possibility that is known to exist is -1.
 
 Raw JNI provides manifest constants `JNI_TRUE` and `JNI_FALSE` that contain the actual values. The problem with using those in C++ is that they are simple macros (1 and 0 for example) and so have a type int. Whereas `jboolean` is usually something smaller like `unsigned char`. 
 

@@ -3,7 +3,7 @@
 **[[Declaring Java Types]]**  
 **[[Accessing Methods and Fields]]**  
 **[[Representing Java Classes]]**  
-**[[Implementing Native Methods]]**  
+**[[Implementing&nbsp;Native&nbsp;Methods|Implementing Native Methods]]**  
 **[[Smart References]]**  
 **[[Error Handling]]**  
 **[[Obtaining JNIEnv]]**  

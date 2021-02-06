@@ -132,6 +132,7 @@ dependencies {
     compileOnly 'smjni.jnigen:annotations:2.0'
     annotationProcessor("smjni.jnigen:processor:2.0@jar") {
         transitive true
+  }
 }
 
 //Where to put the generated files

@@ -34,9 +34,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("smjni.jnigen:annotations:2.0")
+    compileOnly("smjni.jnigen:annotations:3.0")
     //JNI code generator
-    annotationProcessor("smjni.jnigen:processor:2.0@jar")
+    annotationProcessor("smjni.jnigen:processor:3.0@jar")
 }
 
 //Where to put the generated files
@@ -129,8 +129,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'smjni.jnigen:annotations:2.0'
-    annotationProcessor("smjni.jnigen:processor:2.0@jar") {
+    compileOnly 'smjni.jnigen:annotations:3.0'
+    annotationProcessor("smjni.jnigen:processor:3.0@jar") {
         transitive true
   }
 }

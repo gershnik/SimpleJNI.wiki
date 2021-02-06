@@ -124,7 +124,8 @@ tasks.whenTaskAdded { theTask ->
 ```groovy
 
 repositories {
-    jcenter()
+    mavenCentral()
+    maven { url "https://github.com/smartsheet-mobile/smjni/raw/maven" }
 }
 
 dependencies {

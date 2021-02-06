@@ -6,7 +6,8 @@ On the most basic level to use JniGen you need to
 ## Maven packages
 
 - Repository: ~JCenter~ **Update: JCenter is closing down on May 1, 2021. Use the following custom repository instead:** <br/>
-  `https://github.com/smartsheet-mobile/smjni/raw/maven`
+  `https://github.com/smartsheet-mobile/smjni/raw/maven`<br/>
+  Note: If you are hitting "peer not authenticated" error accessing this repository you are encountering JDK 11 bug (https://bugs.openjdk.java.net/browse/JDK-8211806). Use a newer JDK 11 version or a newer JDK.
 
 - Annotation processor<br />
   Group Id: `smjni.jnigen`<br />

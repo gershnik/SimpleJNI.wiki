@@ -5,7 +5,8 @@ On the most basic level to use JniGen you need to
 
 ## Maven packages
 
-- Repository: JCenter
+- Repository: ~JCenter~ **Update: JCenter is closing down on May 1, 2021. Use the following custom repository instead:** <br/>
+  `https://github.com/smartsheet-mobile/smjni/raw/maven`
 
 - Annotation processor<br />
   Group Id: `smjni.jnigen`<br />
@@ -26,7 +27,9 @@ The instructions below are for Gradle. If you use something else to build your J
 ```groovy
 
 repositories {
-    jcenter()
+  google()
+  mavenCentral()
+  maven { url "https://github.com/smartsheet-mobile/smjni/raw/maven" }
 }
 
 dependencies {

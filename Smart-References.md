@@ -9,9 +9,9 @@ In raw JNI references to Java objects come in 4 flavors
 * Weak.
     A kind of global reference that does not prevent garbage collection of the referent. 
 
-SmJNI follows the philosophy of being safe by default and so it avoid the use of automatic references by default. 
+SimpleJNI follows the philosophy of being safe by default and so it avoid the use of automatic references by default. 
 
-References in SmJNI are represented by "smart reference" objects. These are [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) wrappers over the raw JNI references. These are
+References in SimpleJNI are represented by "smart reference" objects. These are [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) wrappers over the raw JNI references. These are
 ```cpp
 auto_java_ref<T>
 local_java_ref<T> 
@@ -19,7 +19,7 @@ global_java_ref<T>
 weak_java_ref<T>
 ```
 
-`local_java_ref` is by far the most common type you will encounter. Any SmJNI method that returns Java objects will produce `local_java_ref<jSomething>` instead of raw `jSomething`. When this object goes out of scope it will manually delete the local reference. Yes, it is potentially "slower" than relying on a frame but it is also much safer. You can still get the frame semantics if you want, but you will need to manually indicate so. In other words safe behavior - default; unsafe, but potentially faster behavior - manually invoked. The following example illustrates various usage patterns
+`local_java_ref` is by far the most common type you will encounter. Any SimpleJNI method that returns Java objects will produce `local_java_ref<jSomething>` instead of raw `jSomething`. When this object goes out of scope it will manually delete the local reference. Yes, it is potentially "slower" than relying on a frame but it is also much safer. You can still get the frame semantics if you want, but you will need to manually indicate so. In other words safe behavior - default; unsafe, but potentially faster behavior - manually invoked. The following example illustrates various usage patterns
 
 ```cpp
 jSomething foo(JNIEnv * env)
@@ -62,7 +62,7 @@ if (!obj)
 ``` 
 
 #### Global and weak references
-The `java_global_ref` and `java_weak_ref` behave identically to `java_local_ref` but manage global and weak JNI references respectively. They are never produced by any SmJNI call - you need to manually create them. Unlike `java_local_ref` these can be class instance variables.
+The `java_global_ref` and `java_weak_ref` behave identically to `java_local_ref` but manage global and weak JNI references respectively. They are never produced by any SimpleJNI call - you need to manually create them. Unlike `java_local_ref` these can be class instance variables.
 The `java_weak_ref` behaves somewhat differently to other smart reference classes. Despite the fact that it's template argument is T when you extract raw pointer from it you will get a `jweak` object. When you convert it to `bool` you will check whether `jweak` stored inside is `nullptr` or not. In order to actually access the Java object you will need to convert it to one of the strong pointer classes *and check that the result is not null*.
 
 #### Conversions
@@ -123,7 +123,7 @@ weak_java_ref<T> jweak_attach(T ptr);
 ```
 
 #### Creating local frames
-If you do want use local reference frames SmJNI provides a RAII wrapper to manage them.
+If you do want use local reference frames SimpleJNI provides a RAII wrapper to manage them.
 ```cpp
 void foo(JNIEnv * env)
 {

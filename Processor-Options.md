@@ -9,6 +9,12 @@ The path where generated files will be put. This directory will be created if it
 It is recommended to use a designated directory not shared with any other files. This allows cleanup of stale files left over from generation from previous versions of Java code.
 This option is the only one that is **required**. All other options have sensible defaults.
 
+### smjni.jnigen.own.dest.path
+
+The path where generated files will be put. This directory will be created if it does not exist.
+It is recommended to use a designated directory not shared with any other files. This allows cleanup of stale files left over from generation from previous versions of Java code.
+This option is the only one that is **required**. All other options have sensible defaults.
+
 ### smjni.jnigen.expose.extra
 
 A semicolon separated list of names of additional classes to expose (as if they were annotated with `@ExposeToNative`). This is the only way to handle external classes that are not part of your code.

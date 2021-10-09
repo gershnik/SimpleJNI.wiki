@@ -1,6 +1,6 @@
-Passing strings between C++ code and Java using JNI is very tricky to get right. SmJNI tries to make it easy and straightforward while avoiding common problems. 
-The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SmJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
-In SmJNI you operate on Java strings like on any other Java object using `string` JNI type. A helper class `java_string` exposes various utility methods that cover all the necessary operations.
+Passing strings between C++ code and Java using JNI is very tricky to get right. SimpleJNI tries to make it easy and straightforward while avoiding common problems. 
+The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SimpleJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
+In SimpleJNI you operate on Java strings like on any other Java object using `string` JNI type. A helper class `java_string` exposes various utility methods that cover all the necessary operations.
 You can create a Java string from C++ data in two ways
 ```cpp
 JNIEnv * env = ...;
@@ -20,7 +20,7 @@ if (len)
     java_string_get_region(env, str, 0, len, &buffer[0])
 ```
 
-SmJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars` via a `java_string_access` RAII wrapper. 
+SimpleJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars` via a `java_string_access` RAII wrapper. 
 ```cpp
 auto str = java_string_create(env, "hello");
 java_string_access access(env, str);
@@ -41,7 +41,7 @@ std::string cpp_string = java_string_to_cpp(env, str);
 
 ### UTF conversions
 
-Since SmJNI itself and its users often need to convert between UTF-8, UTF-16 and UTF-32 and there is no standard C++ facility that does so, (well, not without a huge overhead), SmJNI includes simple conversion algorithms
+Since SimpleJNI itself and its users often need to convert between UTF-8, UTF-16 and UTF-32 and there is no standard C++ facility that does so, (well, not without a huge overhead), SimpleJNI includes simple conversion algorithms
 ```cpp
 template<typename InIt, typename Out>
 Out utf32_to_utf16(InIt first, InIt last, Out dest);

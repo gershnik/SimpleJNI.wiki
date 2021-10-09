@@ -126,7 +126,7 @@ void JNICALL ClassOfSomething::nativeMethod(JNIEnv * env, jSomething self)
 When `java_classes` type is initialized the constructor of `ClassOfSomething` will run, locating the class object, resolving `javaMethod` and registering `nativeMethod` implementation. If any of these will fail an exception will be reported there and then. If all succeed you will be able to easily access the class and all Java methods anywhere in your native code without any more runtime lookups.
 More details about implementing native Java methods and registering them can be found in [[Implementing Native Methods]]. 
 
-Also note that the structure of `ClassOfSomething` is extremely regular corresponding in a straightforward manner to declaration of the Java class `Something` it represents. This makes it easy to write for any Java class you need in your code. SmJNI provides a tool - JniGen to automatically generate code like this from annotations on your Java classes.
+Also note that the structure of `ClassOfSomething` is extremely regular corresponding in a straightforward manner to declaration of the Java class `Something` it represents. This makes it easy to write for any Java class you need in your code. SimpleJNI provides a tool - JniGen to automatically generate code like this from annotations on your Java classes.
 
 
 

@@ -1,6 +1,6 @@
 Raw JNI provides very little in the way of type safety. There are `jobject`, `jstring` and a few other predefined types but most of the time you are on your own. Pretty much everything is `jobject` and if you mix up OneJavaType with AnotherJavaType because of that - prepare to deal with runtime crash.
 
-SmJNI rectifies this by requiring you to declare all Java types being used, either in JNI methods you implement or in Java methods/fields you access. Fortunately this is a very simple process. 
+SimpleJNI rectifies this by requiring you to declare all Java types being used, either in JNI methods you implement or in Java methods/fields you access. Fortunately this is a very simple process. 
 You declare a non-array (a.k.a.) Java type like this
 
 ```cpp
@@ -26,7 +26,7 @@ Java knows that a HashMap instance can be cast to Map but if we simply declare
 DEFINE_JAVA_TYPE(jHashMap,    "java.util.HashMap");
 DEFINE_JAVA_TYPE(jMap,        "java.util.Map"); 
 ```
-the C++ side has no idea that a `jHashMap` can be converted to `jMap`. All such types automatically convert to `jobject` (the 'pointed to' type inherits from the 'posted to' type of `jobject`). However, due to a the way JNI works it is impossible to use inheritance to do the same for arbitrary types. Instead you tell smjni that two Java types are convertible explicitly 
+the C++ side has no idea that a `jHashMap` can be converted to `jMap`. All such types automatically convert to `jobject` (the 'pointed to' type inherits from the 'posted to' type of `jobject`). However, due to a the way JNI works it is impossible to use inheritance to do the same for arbitrary types. Instead you tell SimpleJNI that two Java types are convertible explicitly 
 ```cpp
 DEFINE_JAVA_CONVERSION(jHashMap, jMap);
 ```

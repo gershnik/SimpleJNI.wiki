@@ -13,7 +13,7 @@ If you simply pass `jint` or `jlong` where `size_t` is needed and vice versa bot
 
 The good thing about this situation is that C++ compilers will generally warn when you have such implicit conversions. The bad thing is that the first instinct of most C++ programmers is to shut the warning up by adding an explicit cast. This makes the code compile and pass the tests but does nothing to address the underlying issue.
 
-SmJNI cannot solve the root cause of the issue but it enables you to at least **fail fast** - crash immediately right where the problem occurs. To this end it provide two functions:
+SimpleJNI cannot solve the root cause of the issue but it enables you to at least **fail fast** - crash immediately right where the problem occurs. To this end it provide two functions:
 
 ```cpp
 jsize size_to_java(size_t size);

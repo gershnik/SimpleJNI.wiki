@@ -1,4 +1,4 @@
-SmJNI provides support for C++ friendly uniform access to Java arrays: both of primitive types and Java objects. Recall from [[Declaring Java Types]] that you need to declare Java object array types via 
+SimpleJNI provides support for C++ friendly uniform access to Java arrays: both of primitive types and Java objects. Recall from [[Declaring Java Types]] that you need to declare Java object array types via 
 ```cpp
 DEFINE_ARRAY_JAVA_TYPE(jSomething);
 ```

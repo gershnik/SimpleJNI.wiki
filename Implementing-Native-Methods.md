@@ -1,8 +1,8 @@
-One of the most common tasks when writing JNI code is to implement `native` Java methods. SmJNI makes it very easy and straightforward. Make sure you read about [[Declaring Java Types]] and [[Representing Java Classes]] before reading this page; it builds upon information explained there.
+One of the most common tasks when writing JNI code is to implement `native` Java methods. SimpleJNI makes it very easy and straightforward. Make sure you read about [[Declaring Java Types]] and [[Representing Java Classes]] before reading this page; it builds upon information explained there.
 
-There are 2 ways of implementing native methods in raw JNI. One is by giving special names to methods exposed from a shared library. Another is by manually registering implementations of Java methods. The first approach *can* be used with SmJNI, if desired, but it has many known deficiencies and is not generally recommended. SmJNI provides direct support for manual registration. 
+There are 2 ways of implementing native methods in raw JNI. One is by giving special names to methods exposed from a shared library. Another is by manually registering implementations of Java methods. The first approach *can* be used with SimpleJNI, if desired, but it has many known deficiencies and is not generally recommended. SimpleJNI provides direct support for manual registration. 
 
-In order to register a native method using SmJNI you will need to
+In order to register a native method using SimpleJNI you will need to
 
 1. Define all the Java types used in method signature as described in [[Declaring Java Types]]. 
     For example if the method you are implementing uses java.util.Map as an argument or return value, you will need to do something along the lines of
@@ -46,7 +46,7 @@ In order to register a native method using SmJNI you will need to
         bind_native("staticMethod", staticMethod)
     });
     ```
-   Note that, as usual with SmJNI, registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
+   Note that, as usual with SimpleJNI, registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
 
 Similar to other reasons given in [[Representing Java Classes]] it is usually advantageous to perform the registration together with all other Java resolving from within `JNI_OnLoad`. You can accomplish this by putting the registration code into the constructor of the C++ representation class. The representation class also provides a good scope to put the native implementations in. For the example above
 
@@ -106,7 +106,7 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
     static void staticMethod(JNIEnv * env, jclass cls, jfloat);
 };
 ```
-Note that Java name given in registration is the same. SmJNI figures out which Java method to use from your C++ method signature.
+Note that Java name given in registration is the same. SimpleJNI figures out which Java method to use from your C++ method signature.
 If you overload C++ methods too you will get a compilation error since C++ doesn't know which `method` you meant to pass on its own. You will need to manually disambiguate function pointers which is exceedingly unpleasant in C++. Here is what the casts would look like
 ```cpp
 class ClassOfSomething : public java_runtime::simple_java_class<jSomething>

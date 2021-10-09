@@ -1,6 +1,6 @@
 # Building C++ library
 
-Smjni comes with a portable CMake script that *should* work everywhere. It has been tested with
+SimpleJNI comes with a portable CMake script that *should* work everywhere. It has been tested with
 
 * Apple Clang version 12.0.0 (clang-1200.0.32.2) from Xcode 12
 * Android Clang version (6454773 based on r365631c2) clang version 9.0.8 from NDK 21.3.6528147
@@ -9,22 +9,46 @@ Smjni comes with a portable CMake script that *should* work everywhere. It has b
 
 ### Android 
 
-Smjni requires to be built with RTTI and exceptions enabled. It should work with GNU STL or LLVM libc++. It might or might not work with STLPort. 
+SimpleJNI requires to be built with RTTI and exceptions enabled. It should work with GNU STL or LLVM libc++. It might or might not work with STLPort. 
 As on every other platfrom C++17 mode is required.
 
 ### CMake
+
+#### Easy method
+
+First have CMake fetch SimpleJNI library (replace the `GIT_TAG` value with the version you want to fetch.)
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(SimpleJNI
+        GIT_REPOSITORY git@github.com:gershnik/SimpleJNI.git
+        GIT_TAG 3.2
+        GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(SimpleJNI)
+```
+
+Then declare dependency on SimpleJNI in your library or executable
+
+```cmake
+#The library name is smjni for backward copatibility
+target_link_libraries(your_target_name smjni)
+```
+
+#### Manual method
 
 Clone this repository somewhere
 
 Add the following to your CMakeLists.txt
 
 ```cmake
-add_subdirectory("/path/to/smjni" ${CMAKE_CURRENT_BINARY_DIR}/smjni)
+add_subdirectory("/path/to/SimpleJNI" ${CMAKE_CURRENT_BINARY_DIR}/SimpleJNI)
 
 #set relevant C++17 flag for your compiler here
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
 
-target_link_libraries(your_target_name smjni ${JAVA_JVM_LIBRARY})
+#The library name is smjni for backward copatibility
+target_link_libraries(your_target_name smjni)
 ```
 
 ### Other build systems
@@ -54,12 +78,8 @@ cd tests
 mkdir build
 cd build
 cmake ..
-make
-cd java
-java -jar smjnitests.jar
-```
-On Linux you might need to modify the last command as follows
-```bash
-java -Djava.library.path=. -jar smjnitests.jar
-```
+#this runs native functionality tests
+cmake --build . --config Debug --target run-jar
+#this runs JniGen code generator tests
+cmake --build . --config Debug --target run-java-tests 
 

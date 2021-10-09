@@ -1,4 +1,4 @@
-All errors in SmJNI are reported via exceptions. All exceptions thrown service from `std::exception`. If an error is a result of Java exception it will be "wrapped" in `java_exception` class. Note that SmJNI calls `JNIEnv::ExceptionClear` prior to emitting `java_exception` so you can freely use JNI calls while handling it.
+All errors in SimpleJNI are reported via exceptions. All exceptions thrown service from `std::exception`. If an error is a result of Java exception it will be "wrapped" in `java_exception` class. Note that SimpleJNI calls `JNIEnv::ExceptionClear` prior to emitting `java_exception` so you can freely use JNI calls while handling it.
 In your implementation of Java native methods as well as in `JNI_OnLoad` you **must** handle all C++ exceptions and never let them 'escape' into Java. Most Java implementations are not prepared to deal with C++ exceptions, even just letting them "fly through". 
 
 ### What to do with C++ exceptions on Java boundary?
@@ -14,7 +14,7 @@ catch(java_exception & ex)
 }
 ``` 
 And return default value to Java code (0 for integers, 0.0 for floats, `nullptr` for objects). Remember not to issue any JNI calls after call to `raise`. It signals Java exception and all subsequent JNI calls will fail.
-What to do with other C++ exceptions is up to you. The simplest strategy is to report them as `Throwable` with the message being the result of `std::exception::what()` call. This strategy is so common that SmJNI includes direct support for it. Just wrap all you native methods bodies in the following
+What to do with other C++ exceptions is up to you. The simplest strategy is to report them as `Throwable` with the message being the result of `std::exception::what()` call. This strategy is so common that SimpleJNI includes direct support for it. Just wrap all you native methods bodies in the following
 ```cpp
 some_type SomeNativeMethod(JNIEnv * env, ...other args...)
 {

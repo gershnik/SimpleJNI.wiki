@@ -2,7 +2,7 @@ One of the common mistakes when dealing with Java `boolean` type in JNI is to as
 
 Raw JNI provides manifest constants `JNI_TRUE` and `JNI_FALSE` that contain the actual values. The problem with using those in C++ is that they are simple macros (1 and 0 for example) and so have a type int. Whereas `jboolean` is usually something smaller like `unsigned char`. 
 
-This usually isn't a big deal but can result in annoying compiler warnings. To deal with that SmJNI provides typed C++ constants:
+This usually isn't a big deal but can result in annoying compiler warnings. To deal with that SimpleJNI provides typed C++ constants:
 
 ```cpp
 constexpr jboolean java_true = JNI_TRUE;

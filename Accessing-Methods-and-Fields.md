@@ -1,4 +1,4 @@
-Unless you are doing something very simple with your JNI code you will need to call Java methods and access Java fields from C++. SmJNI wraps raw JNI's jmethodID and jfieldID and the horrible API that uses them in clean type-safe wrappers. These are called method and field objects. There are slightly different types for instance methods, static methods and constructors. Similarly there are different type for instance and static fields. You declare them using variadic templates as follows
+Unless you are doing something very simple with your JNI code you will need to call Java methods and access Java fields from C++. SimpleJNI wraps raw JNI's jmethodID and jfieldID and the horrible API that uses them in clean type-safe wrappers. These are called method and field objects. There are slightly different types for instance methods, static methods and constructors. Similarly there are different type for instance and static fields. You declare them using variadic templates as follows
 
 ```cpp
 java_method<ReturnType, TypeOfThis, /**param types if any**/>
@@ -9,7 +9,7 @@ java_static_field<FieldType, TypeOfClass>
 ```
 where TypeOfThis/TypeOfClass are the types of the class exposing the method or field. For Java constructor ReturnType is TypeOfThis so it needs to be specified only once.
 
-Java constructors in SmJNI combine the functionality of JNI's NewObject and constructor invocation. These are always used together and there is no reason to introduce potential errors by requiring two distinct calls. 
+Java constructors in SimpleJNI combine the functionality of JNI's NewObject and constructor invocation. These are always used together and there is no reason to introduce potential errors by requiring two distinct calls. 
 
 
 For example consider the following Java class' methods and fields 
@@ -60,7 +60,7 @@ Notes:
 2. If you have made a mistake in the method type declaration (say it really returns a `jint` rather than `jboolean`) or mistyped method name the constructor of method/field object will fail with an exception at runtime.
 3. For all methods and fields except Java constructors, the last argument in their constructor calls above is the simple Java name of the method/field. You don't need to know anything about (Ljava.lang.String;J)B or whatever the magic incantation is in this case. There is no need to pass any name to the `java_constructor`'s constructor. The name of the Java constructor method is pre-defined and fixed so you don't need to know it or care.
 4. If you make a mistake and try to pass wrong arguments to method calls they simply won't compile. Your IDE will also likely be able to auto-complete the calls for you.
-5. The return type of any SmJNI methods that returns Java objects (like the constructor above) is a smart reference. See [[Smart References]] for more details.
+5. The return type of any SimpleJNI methods that returns Java objects (like the constructor above) is a smart reference. See [[Smart References]] for more details.
 
 #### Types allowed in method/field declarations
 

@@ -28,7 +28,7 @@ The instructions below are for Gradle. If you use something else to build your J
 
 ### Android: pure Java codebase
 
-For a complete example see build.gradle in samples/android/java
+For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/java/app/build.gradle) in `samples/android/java` 
 
 ```groovy
 
@@ -119,7 +119,7 @@ tasks.whenTaskAdded { theTask ->
 
 ### Android: Kotlin + Java codebase with KAPT annotation processing
 
-For a complete example see build.gradle in samples/android/kotlin-kapt
+For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-kapt/app/build.gradle) in `samples/android/kotlin-kapt`
 
 ```groovy
 
@@ -203,7 +203,7 @@ tasks.whenTaskAdded { theTask ->
 
 ### Android: Kotlin + Java codebase with KSP annotation processing
 
-For a complete example see build.gradle in samples/android/kotlin-ksp
+For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp/app/build.gradle) in `samples/android/kotlin-ksp`
 
 ```groovy
 

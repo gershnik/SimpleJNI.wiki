@@ -5,7 +5,7 @@ On the most basic level to use JniGen you need to
 
 ## Maven packages
 
-- Repository: `https://maven.pkg.github.com/gershnik/SimpleJNI`<br/>
+- Repository: Maven Central <br/>
   
 - Java/KAPT Annotation processor<br />
   Group Id: `io.github.gershnik`<br />
@@ -35,7 +35,6 @@ For a complete example see build.gradle in samples/android/java
 repositories {
     google()
     mavenCentral()
-    maven { url "https://github.com/gershnik/SimpleJNI/raw/maven" }
 }
 
 dependencies {
@@ -127,7 +126,6 @@ For a complete example see build.gradle in samples/android/kotlin-kapt
 repositories {
     google()
     mavenCentral()
-    maven { url "https://github.com/gershnik/SimpleJNI/raw/maven" }
 }
 
 dependencies {
@@ -212,7 +210,6 @@ For a complete example see build.gradle in samples/android/kotlin-ksp
 repositories {
     google()
     mavenCentral()
-    maven { url "https://github.com/gershnik/SimpleJNI/raw/maven" }
 }
 
 dependencies {

@@ -40,9 +40,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.2")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.5")
     //JNI code generator
-    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.2")
+    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.5")
 }
 
 //JniGen settings
@@ -132,9 +132,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.2")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.5")
     //JNI code generator
-    kapt("io.github.gershnik:smjni-jnigen-processor:3.2")
+    kapt("io.github.gershnik:smjni-jnigen-processor:3.5")
 }
 
 //JniGen settings

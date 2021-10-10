@@ -11,9 +11,17 @@ This option is the only one that is **required**. All other options have sensibl
 
 ### smjni.jnigen.own.dest.path
 
-The path where generated files will be put. This directory will be created if it does not exist.
-It is recommended to use a designated directory not shared with any other files. This allows cleanup of stale files left over from generation from previous versions of Java code.
-This option is the only one that is **required**. All other options have sensible defaults.
+Set to string "true" to tell the processor that it "owns" the destination directory. By default it is not set for backward compatibility.
+
+If this option is set processor will delete any files it hasn't generated
+in it after each run. This will prevent your C++ code from accidentally
+using obsolete headers left in that directory. Using this flag and having
+a dedicated directory for JniGen output is **strongly recommended**.
+
+If for some reason you do not want a dedicated directory and have JniGen
+put its output in a directory mixed with other content you will have to
+clean up stale content yourself (perhaps by reading `outputs.txt` file)
+
 
 ### smjni.jnigen.expose.extra
 

@@ -2,9 +2,9 @@
 
 SimpleJNI comes with a portable CMake script that *should* work everywhere. It has been tested with
 
-* Apple Clang version 12.0.0 (clang-1200.0.32.2) from Xcode 12
-* Android Clang version (6454773 based on r365631c2) clang version 9.0.8 from NDK 21.3.6528147
-* MSVC 19.27.29112 from Visual Studio 16.7.6
+* Apple Clang version 3.0.0.13000029 (clang-1300.0.29.3) from Xcode 13
+* Android Clang version 12.0.5 (7284624, based on r416183b) from NDK 23.0.7599858
+* MSVC 19.29.30133.0 from Visual Studio 16.11.2
 * GCC 9.3.0 
 
 ### Android 

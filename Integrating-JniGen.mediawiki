@@ -1,34 +1,26 @@
 On the most basic level to use JniGen you need to
-1. Configure its annotation processor to run. This can be either during Java or Kotlin compilation or separately but must happen before C++ compilation
-2. Use its annotations in your Java code
-3. Include generated headers in your C++ code
+# Configure its annotation processor to run. This can be either during Java or Kotlin compilation or separately but must happen before C++ compilation
+# Use its annotations in your Java code
+# Include generated headers in your C++ code
 
-## Maven packages
+__TOC__
 
-- Repository: Maven Central <br/>
-  
-- Java/KAPT Annotation processor<br />
-  Group Id: `io.github.gershnik`<br />
-  Artifact Id: `smjni-jnigen-processor`<br />
-  Version: corresponds to [releases](https://github.com/gershnik/SimpleJNI/releases) on GitHub
+== Maven packages ==
 
-- KSP Annotation processor<br />
-  Group Id: `io.github.gershnik`<br />
-  Artifact Id: `smjni-jnigen-kprocessor`<br />
-  Version: corresponds to [releases](https://github.com/gershnik/SimpleJNI/releases) on GitHub
+* '''Repository''': Maven Central
+* '''Group Id''': <code>io.github.gershnik</code>
+* '''Version''':  corresponds to [https://github.com/gershnik/SimpleJNI/releases Releases] on GitHub
+* '''Annotations Artifact Id''': <code>smjni-jnigen-annotations</code>
+* '''Java/KAPT Annotation processor Artifact Id''': <code>smjni-jnigen-processor</code>
+* '''KSP Annotation processor Artifact Id''': <code>smjni-jnigen-kprocessor</code>
 
-- Annotations<br />
-    Group Id: `io.github.gershnik`<br />
-    Artifact Id: `smjni-jnigen-annotations`<br />
-    Version: corresponds to [releases](https://github.com/gershnik/SimpleJNI/releases) on GitHub
-
-## Configuring annotation processor
+== Configuring annotation processor ==
 
 The instructions below are for Gradle. If you use something else to build your Java code you will need to figure out the equivalent steps.
 
-### Android: pure Java codebase
+=== Android: pure Java codebase ===
 
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/java/app/build.gradle) in `samples/android/java` 
+For a complete example see [https://github.com/gershnik/SimpleJNI/blob/master/samples/android/java/app/build.gradle build.gradle] in <code>samples/android/java</code>
 
 ```groovy
 
@@ -117,9 +109,9 @@ tasks.whenTaskAdded { theTask ->
 
 ```
 
-### Android: Kotlin + Java codebase with KAPT annotation processing
+=== Android: Kotlin + Java codebase with KAPT annotation processing ===
 
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-kapt/app/build.gradle) in `samples/android/kotlin-kapt`
+For a complete example see [https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-kapt/app/build.gradle build.gradle] in <code>samples/android/kotlin-kapt</code>
 
 ```groovy
 
@@ -201,9 +193,9 @@ tasks.whenTaskAdded { theTask ->
 
 ```
 
-### Android: Kotlin + Java codebase with KSP annotation processing
+=== Android: Kotlin + Java codebase with KSP annotation processing ===
 
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp/app/build.gradle) in `samples/android/kotlin-ksp`
+For a complete example see [https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp/app/build.gradle build.gradle] in <code>samples/android/kotlin-ksp</code>
 
 ```groovy
 

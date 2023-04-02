@@ -31,9 +31,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.5")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
     //JNI code generator
-    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.5")
+    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.7")
 }
 
 //JniGen settings
@@ -98,10 +98,10 @@ clean.dependsOn cleanJNIHeaders
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^buildCMake(.*)$/
     if (match) {
-        def config;
+        def config
         switch(match.group(1)) {
             case "RelWithDebInfo": config = "Release"; break
-            default: config = match.group(1); break;
+            default: config = match.group(1); break
         }
         theTask.dependsOn "compile${config}JavaWithJavac"
     }
@@ -122,9 +122,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.5")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
     //JNI code generator
-    kapt("io.github.gershnik:smjni-jnigen-processor:3.5")
+    kapt("io.github.gershnik:smjni-jnigen-processor:3.7")
 }
 
 //JniGen settings
@@ -154,7 +154,10 @@ kapt {
 
 //This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
 //when any of the generated files are missing
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+//Note: use org.jetbrains.kotlin.gradle.tasks.KotlinCompile instead of 
+//      org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask for older
+//      versions of kotlin-gradle-plugin plugin 
+tasks.withType(org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask).all {
     outputs.upToDateWhen {
 
         def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
@@ -182,10 +185,10 @@ clean.dependsOn cleanJNIHeaders
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^buildCMake(.*)$/
     if (match) {
-        def config;
+        def config
         switch(match.group(1)) {
             case "RelWithDebInfo": config = "Release"; break
-            default: config = match.group(1); break;
+            default: config = match.group(1); break
         }
         theTask.dependsOn "kapt${config}Kotlin"
     }
@@ -206,9 +209,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:${gradle.ext.jniGenVersion}")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
     //JNI code generator
-    ksp("io.github.gershnik:smjni-jnigen-kprocessor:${gradle.ext.jniGenVersion}")
+    ksp("io.github.gershnik:smjni-jnigen-kprocessor:3.7")
 }
 
 //JniGen settings
@@ -235,7 +238,10 @@ ksp {
 
 //This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
 //when any of the generated files are missing
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+//Note: use org.jetbrains.kotlin.gradle.tasks.KotlinCompile instead of
+//      com.google.devtools.ksp.gradle.KspTaskJvm for older 
+//      versions of kotlin-gradle-plugin
+tasks.withType(com.google.devtools.ksp.gradle.KspTaskJvm).all {
     outputs.upToDateWhen {
 
         def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
@@ -263,10 +269,10 @@ clean.dependsOn cleanJNIHeaders
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^buildCMake(.*)$/
     if (match) {
-        def config;
+        def config
         switch(match.group(1)) {
             case "RelWithDebInfo": config = "Release"; break
-            default: config = match.group(1); break;
+            default: config = match.group(1); break
         }
         theTask.dependsOn "ksp${config}Kotlin"
     }

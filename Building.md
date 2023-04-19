@@ -10,7 +10,7 @@ SimpleJNI comes with a portable CMake script that *should* work everywhere. It h
 ### Android 
 
 SimpleJNI requires to be built with RTTI and exceptions enabled. It should work with GNU STL or LLVM libc++. It might or might not work with STLPort. 
-As on every other platfrom C++17 mode is required.
+As on every other platform C++17 mode is required.
 
 ### CMake
 

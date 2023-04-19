@@ -1,4 +1,4 @@
-SimpleJNI supports passing data between Java and C++ via java.nio direct buffers. 
+SimpleJNI supports passing data between Java and C++ via `java.nio` direct buffers. 
 
 It declares a `jByteBuffer` type to represent `java.nio.ByteBuffer`. When passed a jByteBuffer from Java to a native method you can access its contents as a STL-compatible array of type T via `java_direct_buffer<T>` template. 
 

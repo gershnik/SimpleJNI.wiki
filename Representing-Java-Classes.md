@@ -1,5 +1,5 @@
 Once you declared Java *types* as is explained in [[Declaring Java Types]] you will need to use the corresponding Java "class object" (represented by the `jclass` type in raw JNI). 
-First of all here is how to get a smart reference to jclass 
+First of all here is how to get a smart reference to `jclass`
 
 ```cpp
 JNIEnv * env = ...;

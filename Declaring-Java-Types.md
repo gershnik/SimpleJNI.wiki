@@ -18,7 +18,7 @@ Arrays are first class objects in Java so to use arrays you need to also declare
 DEFINE_JAVA_TYPE(jSomething,       "com.mystuff.Something");
 DEFINE_ARRAY_JAVA_TYPE(jSomething); //Declares jSomethingArray 
 ```
-The second line in the code above declares a jSomething**Array** type. The Array suffix mimics the built-in JNI's jintArray etc. and currently cannot be changed.
+The second line in the code above declares a jSomething**Array** type. The Array suffix mimics the built-in JNI's `jintArray` etc. and currently cannot be changed.
 
 ### Conversions
 Java knows that a HashMap instance can be cast to Map but if we simply declare

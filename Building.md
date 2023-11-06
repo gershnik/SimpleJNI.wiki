@@ -2,10 +2,10 @@
 
 SimpleJNI comes with a portable CMake script that *should* work everywhere. It has been tested with
 
-* Apple Clang version 3.0.0.13000029 (clang-1300.0.29.3) from Xcode 13
-* Android Clang version 12.0.5 (7284624, based on r416183b) from NDK 23.0.7599858
-* MSVC 19.29.30133.0 from Visual Studio 16.11.2
-* GCC 9.3.0 
+* Xcode 13 and above
+* Android NDK 23.0.7599858 and above
+* Visual Studio 16.11.2 and above
+* GCC 9.3.0 and above
 
 ### Android 
 
@@ -22,7 +22,7 @@ First have CMake fetch SimpleJNI library (replace the `GIT_TAG` value with the v
 include(FetchContent)
 FetchContent_Declare(SimpleJNI
         GIT_REPOSITORY git@github.com:gershnik/SimpleJNI.git
-        GIT_TAG 3.5
+        GIT_TAG 3.8
         GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(SimpleJNI)
@@ -32,7 +32,7 @@ Then declare dependency on SimpleJNI in your library or executable
 
 ```cmake
 #The library name is smjni for backward copatibility
-target_link_libraries(your_target_name smjni)
+target_link_libraries(your_target_name smjni::smjni)
 ```
 
 #### Manual method
@@ -48,15 +48,15 @@ add_subdirectory("/path/to/SimpleJNI" ${CMAKE_CURRENT_BINARY_DIR}/SimpleJNI)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
 
 #The library name is smjni for backward copatibility
-target_link_libraries(your_target_name smjni)
+target_link_libraries(your_target_name smjni::smjni)
 ```
 
 ### Other build systems
 
 You will need to 
 
-* Build all *.cpp files under src directory and link them with your code
-* Add inc directory to your include path
+* Build all `*.cpp` files under src directory and link them with your code
+* Add `inc` directory to your include path
 
 Build requires C++17 and a modern standard library.
 
@@ -78,8 +78,12 @@ cd tests
 mkdir build
 cd build
 cmake ..
-#this runs native functionality tests
+#this runs native functionality tests on Desktop
 cmake --build . --config Debug --target run-jar
 #this runs JniGen code generator tests
 cmake --build . --config Debug --target run-java-tests 
+#this runs native functionality tests on Android 
+#you will need to configure cmake with Android toolchain and 
+#have exactly 1 emulator or device running
+cmake --build . --config Debug --target run-dex
 

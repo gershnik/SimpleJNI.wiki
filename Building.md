@@ -78,12 +78,13 @@ cd tests
 mkdir build
 cd build
 cmake ..
-#this runs native functionality tests on Desktop
-cmake --build . --config Debug --target run-jar
+
+#This runs native functionality tests. 
+#Normally the tests run on desktop unless you have configured CMake with Android
+#toolchain. In the later case make sure you have exactly 1 emulator or device running 
+cmake --build . --config Debug --target test-native
+
 #this runs JniGen code generator tests
-cmake --build . --config Debug --target run-java-tests 
-#this runs native functionality tests on Android 
-#you will need to configure cmake with Android toolchain and 
-#have exactly 1 emulator or device running
-cmake --build . --config Debug --target run-dex
+cmake --build . --config Debug --target test-jnigen
+
 

@@ -54,11 +54,10 @@ SimpleJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseS
 auto str = java_string_create(env, "hello");
 java_string_access access(env, str);
 for(char c: access)
-    char c = access[I];
     ...
 //or via indices
 for(jsize i = 0, count = access.size(); i < count; ++i)
-    char c = access[I];
+    char c = access[i];
     ...
 //or via algorithms
 std::copy(access.begin(), access.end(), ...somewhere...);

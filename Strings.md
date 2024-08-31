@@ -44,7 +44,7 @@ std::vector<jchar> buffer(len);
 if (len)
     java_string_get_region(env, str, 0, len, buffer.data());
 
-//In C++20 with ranges available you can simply use any contiguous as a destination
+//In C++20 with ranges available you can simply use any contiguous range as a destination
 java_string_get_region(env, str, 0, buffer);
 
 ```

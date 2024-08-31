@@ -1,16 +1,41 @@
-Passing strings between C++ code and Java using JNI is very tricky to get right. SimpleJNI tries to make it easy and straightforward while avoiding common problems. 
+Passing strings between C++ code and Java using JNI is very tricky to get right. SimpleJNI tries to make it easy and straightforward while avoiding common problems.
+
 The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SimpleJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
+
 In SimpleJNI you operate on Java strings like on any other Java object using `string` JNI type. A helper class `java_string` exposes various utility methods that cover all the necessary operations.
-You can create a Java string from C++ data in two ways
+
+You can create a Java string from C++ data in a few ways
 ```cpp
 JNIEnv * env = ...;
-//From UTF-8 C string
-local_java_ref<jstring> str1 = java_string_create(env, "abcd");
-//From UTF-8 C++ string
-local_java_ref<jstring> str1 = java_string_create(env, std::string("abcd"));
-//From UTF-16 string
-local_java_ref<jstring> str2 = java_string_create(env, static_cast<const jchar *>(u"abcd"), 4);
+
+//From a null-terminated C string
+
+//Plain `char` is always assumed to be in UTF-8
+local_java_ref<jstring> str = java_string_create(env, "abcd");
+//you can also use `char8_t` strings, if supported by your compiler 
+local_java_ref<jstring> str = java_string_create(env, u8"abcd");
+//and `char16_t` strings
+local_java_ref<jstring> str = java_string_create(env, u"abcd");
+//or, using `jchar *` type if you have it from somewhere else
+const jchar * jcstr = ...;
+local_java_ref<jstring> str = java_string_create(env, jcstr);
+
+//All of the above also support explicit size
+local_java_ref<jstring> str = java_string_create(env, "abcd", 2);
+//... and so on for other variants
+
+//From a C++ object
+
+//In C++17 you can only use a UTF-8 C++ string
+local_java_ref<jstring> str = java_string_create(env, std::string("abcd"));
+
+//In C++20 you can use any contiguous range (e.g. std::basic_string, std::vector, std::basic_string_view, std::span, std::array etc.)
+//of all the types above
+local_java_ref<jstring> str = java_string_create(env, std::vector<char>{'a', 'b', 'c', 'd'});
+local_java_ref<jstring> str = java_string_create(env, std::u8string_view(u8"abcd"));
+//... etc
 ```
+
 When having a Java string object you can obtain its length and copy its characters as follows
 ```cpp
 string str = ...;

@@ -29,33 +29,47 @@ local_java_ref<jstring> str = java_string_create(env, "abcd", 2);
 //In C++17 you can only use a UTF-8 C++ string
 local_java_ref<jstring> str = java_string_create(env, std::string("abcd"));
 
-//In C++20 you can use any contiguous range (e.g. std::basic_string, std::vector, std::basic_string_view, std::span, std::array etc.)
-//of all the types above
+//In C++20 wit ranges available you can use any contiguous range (e.g. std::basic_string, std::vector, 
+//std::basic_string_view, std::span, std::array etc.) of all the character types above
 local_java_ref<jstring> str = java_string_create(env, std::vector<char>{'a', 'b', 'c', 'd'});
 local_java_ref<jstring> str = java_string_create(env, std::u8string_view(u8"abcd"));
 //... etc
 ```
 
-When having a Java string object you can obtain its length and copy its characters as follows
+When having a Java string object you can obtain its length and extract its characters as follows
 ```cpp
-string str = ...;
+local_java_ref<jstring> str = ...;
 jsize len = java_string_get_length(env, str);
 std::vector<jchar> buffer(len);
 if (len)
-    java_string_get_region(env, str, 0, len, &buffer[0])
+    java_string_get_region(env, str, 0, len, buffer.data());
+
+//In C++20 with ranges available you can simply say
+java_string_get_region(env, str, 0, buffer);
+
+//The destination buffer can be any contiguous range
+
 ```
 
 SimpleJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseStringChars` via a `java_string_access` RAII wrapper. 
 ```cpp
 auto str = java_string_create(env, "hello");
 java_string_access access(env, str);
+for(char c: access)
+    char c = access[I];
+    ...
+//or via indices
 for(jsize i = 0, count = access.size(); i < count; ++i)
-    char c = access[i];
-
+    char c = access[I];
+    ...
+//or via algorithms
 std::copy(access.begin(), access.end(), ...somewhere...);
+//Or using C++20 ranges. java_string_access is a contiguous range
+std::ranges::copy(access, ...somewhere...);
 
 ```
-However, usage of `java_string_create` is rarely a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `java_string_access` is read-only (remember, Java strings are immutable). In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one that uses `java_string_get_region` - make your own buffer and copy into it.
+
+However, usage of `java_string_access` is not always a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `java_string_access` is read-only (remember, Java strings are immutable). In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one that uses `java_string_get_region` - make your own buffer and copy into it.
 
 Finally, because it is so common there is a helper that converts a Java string to std::string (in UTF-8 encoding)
 
@@ -80,4 +94,4 @@ OutIt utf16_to_utf8(InIt first, InIt last, OutIt dest);
 
 These *never fail*. If a conversion cannot be made the replace invalid characters with U+FFFD and continue as much as possible. This might not be the right behavior in security sensitive context so if that is important to you please
 1. Do not use these algorithms in such context and
-2. Do not use `java_string` methods accepting UTF-8. Use the ones that take `jchar`s and perform conversions yourself using security-tuned conversion library.
+2. Do not use `java_string` methods accepting UTF-8. Use the ones that take `jchar`s or `char16_t` and perform conversions yourself using security-tuned conversion library.

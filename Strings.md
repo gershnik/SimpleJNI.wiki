@@ -10,13 +10,13 @@ JNIEnv * env = ...;
 
 //From a null-terminated C string
 
-//Plain `char` is always assumed to be in UTF-8
+//Plain char is always assumed to be in UTF-8
 local_java_ref<jstring> str = java_string_create(env, "abcd");
-//you can also use `char8_t` strings, if supported by your compiler 
+//you can also use char8_t strings, if supported by your compiler 
 local_java_ref<jstring> str = java_string_create(env, u8"abcd");
-//and `char16_t` strings
+//and char16_t strings
 local_java_ref<jstring> str = java_string_create(env, u"abcd");
-//or, using `jchar *` type if you have it from somewhere else
+//or, using jchar * type if you have it from somewhere else
 const jchar * jcstr = ...;
 local_java_ref<jstring> str = java_string_create(env, jcstr);
 

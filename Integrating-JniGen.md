@@ -100,7 +100,7 @@ clean.dependsOn cleanJNIHeaders
 
 //Make Java compilation (and JniGen code generation) run before CMake build
 tasks.whenTaskAdded { theTask ->
-    def match = theTask.name =~ ~/^buildCMake(.*)$/
+    def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
         def config
         switch(match.group(1)) {
@@ -194,7 +194,7 @@ clean.dependsOn cleanJNIHeaders
 
 //Make KAPT (and so JniGen code generation) run before CMake build
 tasks.whenTaskAdded { theTask ->
-    def match = theTask.name =~ ~/^buildCMake(.*)$/
+    def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
         def config
         switch(match.group(1)) {
@@ -285,7 +285,7 @@ clean.dependsOn cleanJNIHeaders
 
 //Make KSP (and so JniGen code generation) run before CMake build
 tasks.whenTaskAdded { theTask ->
-    def match = theTask.name =~ ~/^buildCMake(.*)$/
+    def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
         def config
         switch(match.group(1)) {
@@ -380,7 +380,7 @@ tasks.named("clean") {
 
 //Make KSP (and so JniGen code generation) run before CMake build
 tasks.whenTaskAdded {
-    val match = Regex("""^buildCMake([^\[]*).*$""").matchEntire(name)
+    val match = Regex("""^(?:build|configure)CMake([^\[]*).*$""").matchEntire(name)
     if (match != null) {
         val config = when(match.groupValues[1]) {
             "RelWithDebInfo" -> "Release"

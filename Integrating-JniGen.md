@@ -256,10 +256,12 @@ ksp {
 
 //This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
 //when any of the generated files are missing
-//Note: use org.jetbrains.kotlin.gradle.tasks.KotlinCompile instead of
-//      com.google.devtools.ksp.gradle.KspTaskJvm for older 
-//      versions of kotlin-gradle-plugin
-tasks.withType(com.google.devtools.ksp.gradle.KspTaskJvm).all {
+//Note: use 
+//      org.jetbrains.kotlin.gradle.tasks.KotlinCompile or
+//      com.google.devtools.ksp.gradle.KspTaskJvm instead of 
+//      com.google.devtools.ksp.gradle.KspAATask
+//      for older versions of KSP
+tasks.withType(com.google.devtools.ksp.gradle.KspAATask).all {
     outputs.upToDateWhen {
 
         def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")

@@ -69,8 +69,10 @@ android {
     }
 }
 
-//This makes Gradle rebuild Java compilation (and so run annotation processor)
+//The following makes Gradle rebuild Java compilation (and so run annotation processor)
 //when any of the generated files are missing
+
+//Use this for AGP < 9
 //Use libraryVariants if you are building a library
 android.applicationVariants.all { variant ->
 
@@ -88,6 +90,30 @@ android.applicationVariants.all { variant ->
             }
         }
         return true
+    }
+}
+
+//Use this for AGP >= 9
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def variantName = variant.name[0].toUpperCase() + variant.name[1..-1]
+        tasks.matching { it.name == "compile${variantName}JavaWithJavac" }.configureEach {
+            outputs.upToDateWhen {
+
+                def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
+
+                if (!jniGenOutputList.exists()) {
+                    return false
+                }
+
+                for (line in jniGenOutputList) {
+                    if (!file("${jniGenProps.generatedPath}/$line").exists()) {
+                        return false
+                    }
+                }
+                return true
+            }
+        }
     }
 }
 

@@ -34,20 +34,20 @@ for(jint & val: elements)
     val = 42;
 }
 //Must call commit() to save changes and make them visible to Java. 
-//Second argument being false indicates that we are not done yet and can still make more changes.
-elements.commit(env, false);
+//The argument being false indicates that we are not done yet and can still make more changes.
+elements.commit(false);
 
 for(jint & val: elements)
 {
     val = 24;
 }
 //Must call commit() to save changes and destroy access object. Don't use it after that
-elements.commit(env); 
+elements.commit(); 
 
 ```
 
 The `commit()` method must be called if you made any changes to the array's element. If you don't call it all your changes will be discarded when `access` object is destroyed. See documentation for JNI's Release<PrimitiveType>ArrayElements and it's various flags for more details.
-The second argument: `done` maps to JNI's flags as follows
+The argument `done` maps to JNI's flags as follows
 * true (default): 0. Copy back the content and destroy the `access` object
 * false: JNI_COMMIT. Copy back the content but do not destroy the `access` object
 If `commit()` is not called the destruct will release the elements with `JNI_ABORT` flag.

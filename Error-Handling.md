@@ -1,4 +1,4 @@
-All errors in SimpleJNI are reported via exceptions. All exceptions thrown service from `std::exception`. If an error is a result of Java exception it will be "wrapped" in `java_exception` class. Note that SimpleJNI calls `JNIEnv::ExceptionClear` prior to emitting `java_exception` so you can freely use JNI calls while handling it.
+All errors in SimpleJNI are reported via exceptions. All exceptions thrown derive from `std::exception`. If an error is a result of Java exception it will be "wrapped" in `java_exception` class. Note that SimpleJNI calls `JNIEnv::ExceptionClear` prior to emitting `java_exception` so you can freely use JNI calls while handling it.
 In your implementation of Java native methods as well as in `JNI_OnLoad` you **must** handle all C++ exceptions and never let them 'escape' into Java. Most Java implementations are not prepared to deal with C++ exceptions, even just letting them "fly through". 
 
 ### What to do with C++ exceptions on Java boundary?
@@ -71,7 +71,7 @@ void translate_exception(JNIEnv * env, const std::exception & ex)
     {
         //Default case: transalte to throwable
         const char * message = ex.what();
-        auto java_message = java_string::create(env, message);
+        auto java_message = java_string_create(env, message);
         auto exception = java_runtime::throwable().ctor(env, java_message.c_ptr());
         java_exception::raise(env, exception.c_ptr());
     }

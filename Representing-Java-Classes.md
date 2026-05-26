@@ -90,7 +90,7 @@ This can be represented as follows
 ```cpp
 DEFINE_JAVA_TYPE(jSomething,       "com.mystuff.Something");
 
-class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
+struct ClassOfSomething : java_runtime::simple_java_class<jSomething>
 {
     ClassOfSomething(JNIEnv * env):
         simple_java_class(env),

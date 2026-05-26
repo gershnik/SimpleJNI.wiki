@@ -2,7 +2,7 @@ Passing strings between C++ code and Java using JNI is very tricky to get right.
 
 The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SimpleJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
 
-In SimpleJNI you operate on Java strings like on any other Java object using `string` JNI type. A helper class `java_string` exposes various utility methods that cover all the necessary operations.
+In SimpleJNI you operate on Java strings like on any other Java object using `string` JNI type. 
 
 You can create a Java string from C++ data in a few ways
 ```cpp

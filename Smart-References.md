@@ -25,7 +25,7 @@ weak_java_ref<T>
 jSomething foo(JNIEnv * env)
 {
    //Create new object. You can use auto for return type
-   java_local_ref<jSomething> obj = java_classes::get<ClassOfSomething>().ctor(env);
+   local_java_ref<jSomething> obj = java_classes::get<ClassOfSomething>().ctor(env);
    //Pass obj to a method that expects raw jSomething
    bar(obj.c_ptr());
 
@@ -45,13 +45,13 @@ jSomething foo_advanced(JNIEnv * env)
 }
 ```
 
-Note that `java_local_ref` instances must not outlive the scope in which they were created. It is almost always an error to see them as class members (unless the class they are member of also lives only within the scope it is created) or global variables. 
+Note that `local_java_ref` instances must not outlive the scope in which they were created. It is almost always an error to see them as class members (unless the class they are member of also lives only within the scope it is created) or global variables. 
 
 #### Accessing raw pointer
-There are 2 methods on `java_local_ref` that return raw pointer `c_ptr()` and `release()`. The first one produces "raw" C pointer as the name indicates. It should be used to pass the object to any method you call that expects a raw pointer. The `release()` method relinquishes ownership of the pointer. It should be used to return the object as a raw pointer.
+There are 2 methods on `local_java_ref` that return raw pointer `c_ptr()` and `release()`. The first one produces "raw" C pointer as the name indicates. It should be used to pass the object to any method you call that expects a raw pointer. The `release()` method relinquishes ownership of the pointer. It should be used to return the object as a raw pointer.
 
 #### Other pointer operations
-Just like any other smart pointer `java_local_ref` can be assigned (to another `java_local_ref` or different smart reference types) and checked for being not `nullptr` via 
+Just like any other smart pointer `local_java_ref` can be assigned (to another `local_java_ref` or different smart reference types) and checked for being not `nullptr` via 
 ```cpp
 if (obj)
 {}
@@ -62,8 +62,8 @@ if (!obj)
 ``` 
 
 #### Global and weak references
-The `java_global_ref` and `java_weak_ref` behave identically to `java_local_ref` but manage global and weak JNI references respectively. They are never produced by any SimpleJNI call - you need to manually create them. Unlike `java_local_ref` these can be class instance variables.
-The `java_weak_ref` behaves somewhat differently to other smart reference classes. Despite the fact that it's template argument is T when you extract raw pointer from it you will get a `jweak` object. When you convert it to `bool` you will check whether `jweak` stored inside is `nullptr` or not. In order to actually access the Java object you will need to convert it to one of the strong pointer classes *and check that the result is not null*.
+The `global_java_ref` and `weak_java_ref` behave identically to `local_java_ref` but manage global and weak JNI references respectively. They are never produced by any SimpleJNI call - you need to manually create them. Unlike `local_java_ref` these can be class instance variables.
+The `weak_java_ref` behaves somewhat differently to other smart reference classes. Despite the fact that it's template argument is T when you extract raw pointer from it you will get a `jweak` object. When you convert it to `bool` you will check whether `jweak` stored inside is `nullptr` or not. In order to actually access the Java object you will need to convert it to one of the strong pointer classes *and check that the result is not null*.
 
 #### Conversions
 All 4 smart reference classes support automatic conversions to each other. Conversions always work when the template argument T is the same. When the argument is not the same the conversions will work if java conversion between two types is defined as described in [[Declaring Java Types#conversions]] 
@@ -75,7 +75,7 @@ DEFINE_JAVA_TYPE(jHashMap,    "java.util.HashMap");
 DEFINE_JAVA_TYPE(jMap,        "java.util.Map"); 
 DEFINE_JAVA_CONVERSION(jHashMap, jMap);
 
-void bar(const java_auto_ref<jMap> & map)
+void bar(const auto_java_ref<jMap> & map)
 {
     ...use map...
 }

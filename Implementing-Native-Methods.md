@@ -32,8 +32,8 @@ In order to register a native method using SimpleJNI you will need to
     DEFINE_JAVA_TYPE(jMap,        "java.util.Map");
     DEFINE_JAVA_TYPE(jSomething,  "com.mystuff.Something"); 
     
-    jboolean instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m);
-    jboolean staticMethod(JNIEnv * env, jclass cls, jint i, jMap m);
+    jboolean JNICALL instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m);
+    jboolean JNICALL staticMethod(JNIEnv * env, jclass cls, jint i, jMap m);
     ```
 3. Obtain a `java_class<type>` instance for the type your methods belong to somehow. See [[Representing Java Classes]] for various ways to do so.
 4. Register C++ methods. For the example above you would do something like this
@@ -62,8 +62,8 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
         });
     } 
 
-    static jboolean instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m);
-    static jboolean staticMethod(JNIEnv * env, jclass cls, jint i, jMap m);
+    static jboolean JNICALL instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m);
+    static jboolean JNICALL staticMethod(JNIEnv * env, jclass cls, jint i, jMap m);
 };
 
 jboolean ClassOfSomething::instanceMethod(JNIEnv * env, jSomething obj, jint i, jMap m)
@@ -95,15 +95,15 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
         simple_java_class(env)
     {
         register_natives(env, {
-            bind_native("method", instanceMethod1);
-            bind_native("method", instanceMethod2);
-            bind_native("method", staticMethod);
+            bind_native("method", instanceMethod1),
+            bind_native("method", instanceMethod2),
+            bind_native("method", staticMethod)
         });
     } 
 
-    static void instanceMethod1(JNIEnv * env, jSomething obj);
-    static void instanceMethod2(JNIEnv * env, jSomething obj, jint);
-    static void staticMethod(JNIEnv * env, jclass cls, jfloat);
+    static void JNICALL instanceMethod1(JNIEnv * env, jSomething obj);
+    static void JNICALL instanceMethod2(JNIEnv * env, jSomething obj, jint);
+    static void JNICALL staticMethod(JNIEnv * env, jclass cls, jfloat);
 };
 ```
 Note that Java name given in registration is the same. SimpleJNI figures out which Java method to use from your C++ method signature.
@@ -115,15 +115,15 @@ class ClassOfSomething : public java_runtime::simple_java_class<jSomething>
         simple_java_class(env)
     {
         register_natives(env, {
-            bind_native("method", (void (*)(JNIEnv *, jSomething))(method));
-            bind_native("method", (void (*)(JNIEnv *, jSomething, jint))(method));
-            bind_native("method", (void (*)(JNIEnv *, jclass, jfloat))(method));
+            bind_native("method", (void (*)(JNIEnv *, jSomething))(method)),
+            bind_native("method", (void (*)(JNIEnv *, jSomething, jint))(method)),
+            bind_native("method", (void (*)(JNIEnv *, jclass, jfloat))(method))
         });
     } 
 
-    static void method(JNIEnv * env, jSomething obj);
-    static void method(JNIEnv * env, jSomething obj, jint);
-    static void method(JNIEnv * env, jclass cls, jfloat);
+    static void JNICALL method(JNIEnv * env, jSomething obj);
+    static void JNICALL method(JNIEnv * env, jSomething obj, jint);
+    static void JNICALL method(JNIEnv * env, jclass cls, jfloat);
 };
 ```
  Best practice is to simply use different names and not to deal with this issue. 

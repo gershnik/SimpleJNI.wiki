@@ -19,7 +19,7 @@ This reference can be used to initialize `java_class<jSomething>` wrapper like t
 
 ```cpp
 java_class<jSomething> cls(env, [] (JNIEnv * env) {
-    java_runtime::get_class<jSomething>(env)
+    return java_runtime::get_class<jSomething>(env);
 });
 
 ```

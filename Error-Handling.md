@@ -69,7 +69,7 @@ void translate_exception(JNIEnv * env, const std::exception & ex)
     }
     catch(std::exception & ex)
     {
-        //Default case: transalte to throwable
+        //Default case: translate to throwable
         const char * message = ex.what();
         auto java_message = java_string_create(env, message);
         auto exception = java_runtime::throwable().ctor(env, java_message.c_ptr());

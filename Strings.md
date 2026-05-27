@@ -1,6 +1,6 @@
 Passing strings between C++ code and Java using JNI is very tricky to get right. SimpleJNI tries to make it easy and straightforward while avoiding common problems.
 
-The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SimpleJNI supports that as well as exposes it's own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
+The very first thing you should know about JNI and strings is that all the raw JNI methods with UTF in their name are dangerous and should be avoided. These methods operate on so called *[modified UTF-8](https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8)* which is unlikely to be what the rest of your C++ code means by UTF-8. Things will appear to work just fine until you try to pass emoji from Java to C++ or back at which point they will mysteriously fail. The only safe way to pass strings in JNI is by using UTF-16 which is Java's internal string representation. SimpleJNI supports that as well as exposes its own UTF-8 interface that uses *standard UTF-8* to pass strings back and forth.
 
 In SimpleJNI you operate on Java strings like on any other Java object using `string` JNI type. 
 
@@ -29,7 +29,7 @@ local_java_ref<jstring> str = java_string_create(env, "abcd", 2);
 //In C++17 you can only use a UTF-8 C++ string
 local_java_ref<jstring> str = java_string_create(env, std::string("abcd"));
 
-//In C++20 wit ranges available you can use any contiguous range (e.g. std::basic_string, std::vector, 
+//In C++20 with ranges available you can use any contiguous range (e.g. std::basic_string, std::vector, 
 //std::basic_string_view, std::span, std::array etc.) of all the character types above
 local_java_ref<jstring> str = java_string_create(env, std::vector<char>{'a', 'b', 'c', 'd'});
 local_java_ref<jstring> str = java_string_create(env, std::u8string_view(u8"abcd"));
@@ -89,6 +89,6 @@ template<typename InIt, typename OutIt>
 OutIt utf16_to_utf8(InIt first, InIt last, OutIt dest);
 ```
 
-These *never fail*. If a conversion cannot be made the replace invalid characters with U+FFFD and continue as much as possible. This might not be the right behavior in security sensitive context so if that is important to you please
-1. Do not use these algorithms in such context and
-2. Do not use `java_string` methods accepting UTF-8. Use the ones that take `jchar`s or `char16_t` and perform conversions yourself using security-tuned conversion library.
+These *never fail*. If a conversion cannot be made, they replace invalid characters with U+FFFD and continue as much as possible. This might not be the right behavior in a security sensitive context so, if that is important to you, please:
+1. Do not use these algorithms in such a context and
+2. Do not use `java_string` methods accepting UTF-8. Use the ones that take `jchar`s or `char16_t` and perform conversions yourself using a security-tuned conversion library.

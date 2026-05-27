@@ -57,7 +57,7 @@ for(jchar c: access)
     ...
 //or via indices
 for(jsize i = 0, count = access.size(); i < count; ++i)
-    char c = access[i];
+    jchar c = access[i];
     ...
 //or via algorithms
 std::copy(access.begin(), access.end(), ...somewhere...);

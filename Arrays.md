@@ -15,7 +15,7 @@ const auto & classOfSomething = java_classes::get<ClassOfSomething>();
 local_java_ref<jSomethingArray> somethingArray = java_array_create(env, classOfSomething, 25, nullptr);
 ```
 
-You access elements of Java arrays using `java_array_access` class that present STL-compatible interface. For primitive types
+You access elements of Java arrays using `java_array_access` class that presents an STL-compatible interface. For primitive types
 
 ```cpp
 java_array_access elements(env, intArray.c_ptr());
@@ -46,11 +46,11 @@ elements.commit();
 
 ```
 
-The `commit()` method must be called if you made any changes to the array's element. If you don't call it all your changes will be discarded when `access` object is destroyed. See documentation for JNI's Release<PrimitiveType>ArrayElements and it's various flags for more details.
+The `commit()` method must be called if you made any changes to the array's elements. If you don't call it, all your changes will be discarded when `access` object is destroyed. See documentation for JNI's Release<PrimitiveType>ArrayElements and its various flags for more details.
 The argument `done` maps to JNI's flags as follows
 * true (default): 0. Copy back the content and destroy the `access` object
 * false: JNI_COMMIT. Copy back the content but do not destroy the `access` object
-If `commit()` is not called the destruct will release the elements with `JNI_ABORT` flag.
+If `commit()` is not called, the destructor will release the elements with the `JNI_ABORT` flag.
 
 For object type you also use `java_array_access<T>` object but elements are accessed one by one and there is no `commit()` method.
 

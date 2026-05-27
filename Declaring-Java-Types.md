@@ -1,7 +1,7 @@
 Raw JNI provides very little in the way of type safety. There are `jobject`, `jstring` and a few other predefined types but most of the time you are on your own. Pretty much everything is `jobject` and if you mix up OneJavaType with AnotherJavaType because of that - prepare to deal with runtime crash.
 
 SimpleJNI rectifies this by requiring you to declare all Java types being used, either in JNI methods you implement or in Java methods/fields you access. Fortunately this is a very simple process. 
-You declare a non-array (a.k.a.) Java type like this
+You declare a non-array Java type like this
 
 ```cpp
 DEFINE_JAVA_TYPE(jSomething,       "com.mystuff.Something");
@@ -26,7 +26,7 @@ Java knows that a HashMap instance can be cast to Map but if we simply declare
 DEFINE_JAVA_TYPE(jHashMap,    "java.util.HashMap");
 DEFINE_JAVA_TYPE(jMap,        "java.util.Map"); 
 ```
-the C++ side has no idea that a `jHashMap` can be converted to `jMap`. All such types automatically convert to `jobject` (the 'pointed to' type inherits from the 'posted to' type of `jobject`). However, due to a the way JNI works it is impossible to use inheritance to do the same for arbitrary types. Instead you tell SimpleJNI that two Java types are convertible explicitly 
+the C++ side has no idea that a `jHashMap` can be converted to `jMap`. All such types automatically convert to `jobject` (the 'pointed to' type inherits from the 'pointed to' type of `jobject`). However, due to the way JNI works it is impossible to use inheritance to do the same for arbitrary types. Instead you tell SimpleJNI that two Java types are convertible explicitly 
 ```cpp
 DEFINE_JAVA_CONVERSION(jHashMap, jMap);
 ```
@@ -38,4 +38,4 @@ jHashMap jhm = jstatic_cast<jHashMap>(jm);
 local_java_ref<jMap> lrm = ...;
 local_java_ref<jHashMap> lrhm = lrm; //succeeds with no casts
 ```
-The syntax of `jstatic_cast` is meant to closely resemble that of `static_cast` of course. In practice you will fin that most of the time you will work with smart pointers so manual casts are unnecessary.
+The syntax of `jstatic_cast` is meant to closely resemble that of `static_cast` of course. In practice you will find that most of the time you will work with smart pointers so manual casts are unnecessary.

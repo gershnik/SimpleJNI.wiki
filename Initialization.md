@@ -1,7 +1,7 @@
 JNI can operate in 2 modes:
 * Native code loaded from Java
 * Java VM loaded from native code
-The first scenario is by far the most common, but SimpleJNI can work in either. In both case SimpleJNI needs to be properly initialized. Doing so is easy but is important to get it, especially the error handling part right. If you haven't already done so please read [[Error Handling]] section that explain how SimpleJNI reports errors in general.
+The first scenario is by far the most common, but SimpleJNI can work in either. In both cases, SimpleJNI needs to be properly initialized. Doing so is easy but is important to get it, especially the error handling part right. If you haven't already done so please read [[Error Handling]] section that explain how SimpleJNI reports errors in general.
 In either scenario SimpleJNI initialization consists of two parts
 1. Initialize SimpleJNI underlying machinery 
 2. Initialize any SimpleJNI global data, most notably `java_class_table` (see [[Representing Java Classes]])

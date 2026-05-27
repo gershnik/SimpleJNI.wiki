@@ -18,7 +18,7 @@ When this annotation is placed on the class (let's call it `SomeClass`) the foll
 
   **Important note** For any element annotated with `@CalledByNative` all the types in its declaration (return type and argument types) must be either standard Java types (primitive types, Object or String) or themselves annotated with `@ExposeToNative`. Otherwise you will get an error during processing. What should you do if you have a type from external library you cannot annotate? See [[Processor Options]] page for info about how to handle this situation. 
 
-- Finally for all the headers for class types generated above will be included from a file named `all_classes.h` This header will also define a macro `JNIGEN_ALL_GENERATED_CLASSES` which is a comma separated list of all the generated class names. This macro can be used as template parameters to `java_class_table` if you use it.
+- Finally, all the headers for class types generated above will be included from a file named `all_classes.h` This header will also define a macro `JNIGEN_ALL_GENERATED_CLASSES` which is a comma separated list of all the generated class names. This macro can be used as template parameters to `java_class_table` if you use it.
 
 ### Customization
 
@@ -63,7 +63,7 @@ will produce `jSomeClass` and `SomeClass_class` in the header `Foo.h`
 ## @CalledByNative
 
 You can put this annotation on constructors, methods (static and instance) and fields (static and instance) of a class annotated with `@ExposeToNative`. When you do so the annotated element will become a method on the class type with an appropriate signature. 
-- For constructors the method name will `ctor` (this can be changed via processor options). 
+- For constructors the method name will be `ctor` (this can be changed via processor options). 
 - For methods the name will be the name of the Java method. 
 - For fields the name will be `get_<field name>` to get the value and (if the field is not final) `set_<field name>` to set it.
 

@@ -44,9 +44,6 @@ Add the following to your CMakeLists.txt
 ```cmake
 add_subdirectory("/path/to/SimpleJNI" ${CMAKE_CURRENT_BINARY_DIR}/SimpleJNI)
 
-#set relevant C++17 flag for your compiler here
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
-
 #The library name is smjni for backward copatibility
 target_link_libraries(your_target_name smjni::smjni)
 ```

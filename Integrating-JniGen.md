@@ -350,7 +350,7 @@ dependencies {
 }
 
 //JniGen settings
-val jniGenProps = object {
+private val jniGenProps = object {
     //Where to put the generated files
     //Make sure there is nothing else in that folder (it shouldn't even exist). 
     //This will allow removal of stale files

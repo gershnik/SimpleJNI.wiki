@@ -350,7 +350,7 @@ dependencies {
 }
 
 //JniGen settings
-class JniGenProps{
+val jniGenProps = object {
     //Where to put the generated files
     //Make sure there is nothing else in that folder (it shouldn't even exist). 
     //This will allow removal of stale files
@@ -360,9 +360,8 @@ class JniGenProps{
     val outputListName = "outputs.txt"
 
     //Additional classes to expose
-    val additionalClasses = arrayOf("java.lang.Byte")
+    val additionalClasses = listOf("java.lang.Byte")
 }
-val jniGenProps = JniGenProps()
 
 
 //Pass options for JniGen via KSP

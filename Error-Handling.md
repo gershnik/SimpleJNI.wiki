@@ -3,7 +3,7 @@ In your implementation of Java native methods as well as in `JNI_OnLoad` you **m
 
 ### What to do with C++ exceptions on Java boundary?
 Assuming you cannot actually *handle* the exception, as in "deal with error condition and retry", how *do* you handle C++ exceptions on Java boundary? One, often used, option is to log the error and report failure to Java via an error code of some sort (perhaps `null` return). This works but is not optimal. Error codes are easy to ignore and logs might not be seen. In addition this completely bypasses normal exception handling infrastructure Java code undoubtedly already has.
-A better idea is to propagate C++ exception into Java as Java exception and let Java code deals with it as it see fit.
+A better idea is to propagate C++ exception into Java as Java exception and let Java code deal with it as it sees fit.
 This is very easy if the C++ exception is `java_exception`, that is it originated as Java exception already. Just do
 ```cpp
 JNIEnv * env = ...;

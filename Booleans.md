@@ -15,7 +15,7 @@ Here is how to correctly deal with boolean arguments and results using them
 jboolean SomeMethod(JNIEnv * env, jobject object, jboolean value)
 {
     bool cpp_value = (value != java_false); 
-    return cpp_value ? jni_true : java_false;
+    return cpp_value ? java_true : java_false;
 }
 ```
 Note that most compilers are smart enough to eliminate the conditional entirely  when `java_true` is 1 and `java_false` is 0.

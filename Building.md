@@ -9,7 +9,7 @@ SimpleJNI comes with a portable CMake script that *should* work everywhere. It h
 
 ### Android 
 
-SimpleJNI requires to be built with RTTI and exceptions enabled. It should work with GNU STL or LLVM libc++. It might or might not work with STLPort. 
+SimpleJNI needs to be built with RTTI and exceptions enabled. It should work with GNU STL or LLVM libc++. It might or might not work with STLPort. 
 As on every other platform C++17 mode is required.
 
 ### CMake
@@ -44,7 +44,7 @@ Add the following to your CMakeLists.txt
 ```cmake
 add_subdirectory("/path/to/SimpleJNI" ${CMAKE_CURRENT_BINARY_DIR}/SimpleJNI)
 
-#The library name is smjni for backward copatibility
+#The library name is smjni for backward compatibility
 target_link_libraries(your_target_name smjni::smjni)
 ```
 
@@ -78,7 +78,7 @@ cmake ..
 
 #This runs native functionality tests. 
 #Normally the tests run on desktop unless you have configured CMake with Android
-#toolchain. In the later case make sure you have exactly 1 emulator or device running 
+#toolchain. In the latter case, make sure you have exactly 1 emulator or device running 
 cmake --build . --config Debug --target test-native
 
 #this runs JniGen code generator tests

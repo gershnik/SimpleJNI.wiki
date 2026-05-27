@@ -22,7 +22,7 @@ First have CMake fetch SimpleJNI library (replace the `GIT_TAG` value with the v
 include(FetchContent)
 FetchContent_Declare(SimpleJNI
         GIT_REPOSITORY git@github.com:gershnik/SimpleJNI.git
-        GIT_TAG 3.8
+        GIT_TAG 3.16
         GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(SimpleJNI)

@@ -53,7 +53,7 @@ SimpleJNI also supports usage equivalent to raw JNI's `GetStringChars`/`ReleaseS
 ```cpp
 auto str = java_string_create(env, "hello");
 java_string_access access(env, str);
-for(char c: access)
+for(jchar c: access)
     ...
 //or via indices
 for(jsize i = 0, count = access.size(); i < count; ++i)

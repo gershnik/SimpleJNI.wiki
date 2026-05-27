@@ -5,7 +5,7 @@ The first scenario is by far the most common, but SimpleJNI can work in either. 
 In either scenario SimpleJNI initialization consists of two parts
 1. Initialize SimpleJNI underlying machinery 
 2. Initialize any SimpleJNI global data, most notably `java_class_table` (see [[Representing Java Classes]])
-The two parts differ in how you can react to any exceptions reported. if there is any exception reported at stage 1 you cannot use SimpleJNI to handle it. After all it hasn't been successfully initialized. At stage 2 you can use the same error handling facilities as you do elsewhere. SimpleJNI itself is available. 
+The two parts differ in how you can react to any exceptions. If there is any exception thrown at stage 1 you cannot use SimpleJNI to handle it. After all it hasn't been successfully initialized yet. At stage 2, you can use the same error handling facilities as you do elsewhere. SimpleJNI itself is available. 
 
 The stage 1 initialization consists of at least the following calls:
 ```cpp

@@ -1,6 +1,6 @@
 In raw JNI references to Java objects come in 4 flavors 
 * Automatic. 
-    These are local references (see next type below) that are owned by the currently active *reference frame*. For this to work someone needs to establish such frame. This is always done for you by JNI prior to calling a native method implementation, so anything called from there will operate on this same frame unless you create your own ones in-between. You do not not need to manage automatic references yourself (hence the name) but relying on the current frame is extremely dangerous. The size of the frame is fixed and can be pretty small. Since you share the frame with all the callers above you it is very easy to run out of space there, especially if you do something in a loop. The main advantage of automatic references is that they are deallocated in-bulk offering potential speed savings. Each non-automatic local reference needs to be deallocated via its own JNI call.
+    These are local references (see next type below) that are owned by the currently active *reference frame*. For this to work someone needs to establish such frame. This is always done for you by JNI prior to calling a native method implementation, so anything called from there will operate on this same frame unless you create your own ones in-between. You do not need to manage automatic references yourself (hence the name) but relying on the current frame is extremely dangerous. The size of the frame is fixed and can be pretty small. Since you share the frame with all the callers above you it is very easy to run out of space there, especially if you do something in a loop. The main advantage of automatic references is that they are deallocated in-bulk offering potential speed savings. Each non-automatic local reference needs to be deallocated via its own JNI call.
     (For those familiar with old pre-ARC Objective C, automatic references and reference frame behave very similarly to autorelease pool and share the same gotchas) 
 * Local.
     This is the type of references to any new object created by JNI. They are *local to current call* and cannot be used outside of it. In other words you can pass them to functions you call and they do the same in turn but you can not store them for later use elsewhere. If there is a reference frame active when a local reference is created it will track the reference and dispose of it automatically. In other words such local reference will be automatic. However, due to the issues with automatic references mentioned above you *should* manually dispose of them.
@@ -9,7 +9,7 @@ In raw JNI references to Java objects come in 4 flavors
 * Weak.
     A kind of global reference that does not prevent garbage collection of the referent. 
 
-SimpleJNI follows the philosophy of being safe by default and so it avoid the use of automatic references by default. 
+SimpleJNI follows the philosophy of being safe by default and so it avoids the use of automatic references by default. 
 
 References in SimpleJNI are represented by "smart reference" objects. These are [RAII](https://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) wrappers over the raw JNI references. These are
 ```cpp
@@ -123,7 +123,7 @@ weak_java_ref<T> jweak_attach(T ptr);
 ```
 
 #### Creating local frames
-If you do want use local reference frames SimpleJNI provides a RAII wrapper to manage them.
+If you do want to use local reference frames, SimpleJNI provides a RAII wrapper to manage them.
 ```cpp
 void foo(JNIEnv * env)
 {

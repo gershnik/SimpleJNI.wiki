@@ -46,7 +46,7 @@ In order to register a native method using SimpleJNI you will need to
         bind_native("staticMethod", staticMethod)
     });
     ```
-   Note that, as usual with SimpleJNI, registering only requires the *simple* name of Java method. You do not need to to know the encoded signature.
+   Note that, as usual with SimpleJNI, registering only requires the *simple* name of Java method. You do not need to know the encoded signature.
 
 Similar to other reasons given in [[Representing Java Classes]] it is usually advantageous to perform the registration together with all other Java resolving from within `JNI_OnLoad`. You can accomplish this by putting the registration code into the constructor of the C++ representation class. The representation class also provides a good scope to put the native implementations in. For the example above
 

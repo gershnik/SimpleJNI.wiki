@@ -35,7 +35,7 @@ then the instance type will become `jFoo`, the class type `Foo_class` and the cl
 
 The `typeName` parameter can be used to specifically override type name ignoring the stem. For example if you have
 ```java
-@ExposeToNative(typename="jFoo")
+@ExposeToNative(typeName="jFoo")
 class SomeClass {
 ...
 }

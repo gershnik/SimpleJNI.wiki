@@ -31,7 +31,7 @@ FetchContent_MakeAvailable(SimpleJNI)
 Then declare dependency on SimpleJNI in your library or executable
 
 ```cmake
-#The library name is smjni for backward copatibility
+#The library name is smjni for backward compatibility
 target_link_libraries(your_target_name smjni::smjni)
 ```
 
@@ -86,5 +86,6 @@ cmake --build . --config Debug --target test-native
 
 #this runs JniGen code generator tests
 cmake --build . --config Debug --target test-jnigen
+```
 
 

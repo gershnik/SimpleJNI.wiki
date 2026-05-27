@@ -53,7 +53,7 @@ will produce `jSomeClass` and `Foo` in the header `SomeClass_class.h`
 
 Finally `header` parameter allows you to override the name of the header file generated for the class type.
 ```java
-@ExposeToNative(className="Foo.h")
+@ExposeToNative(header="Foo.h")
 class SomeClass {
 ...
 }

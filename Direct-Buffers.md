@@ -10,11 +10,11 @@ void JNICALL someNativeMethod(JNIEnv * env, jByteBuffer buffer)
 {
     java_direct_buffer<uint8_t> cpp_buffer(env, buffer);
 
-    jlong size = cpp_buffer();
+    jlong size = cpp_buffer.size();
     uint8_t x = cpp_buffer[3];
     cpp_buffer[3] = 7;
 
-    for(uint8_t val: elements)
+    for(uint8_t val: cpp_buffer)
     {
         std::cout << val << ' '; 
     }
@@ -38,6 +38,6 @@ To create `jByteBuffer` object from it you need to invoke `to_java` method.
 
 ```cpp
 JNIEnv * env = ...;
-java_local_ref<jByteBuffer> buffer = cpp_buffer.to_java(env);
+local_java_ref<jByteBuffer> buffer = cpp_buffer.to_java(env);
 ```
 The resultant `jByteBuffer` can then be passed to Java.

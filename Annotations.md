@@ -1,11 +1,11 @@
-You control JniGen output via two annotations: `@ExposedToNative`, which tells it which classes to process and `@CalledByNative`, which controls which class members to expose.
+You control JniGen output via two annotations: `@ExposeToNative`, which tells it which classes to process and `@CalledByNative`, which controls which class members to expose.
 
-## @ExposedToNative
+## @ExposeToNative
 
 This annotation should be placed on the classes that you need to make accessible from native code.
 When this annotation is placed on the class (let's call it `SomeClass`) the following things will happen:
 - A Java type (by default named `jSomeClass`) will be declared via `DEFINE_JAVA_TYPE()`
-  - If the class is derived from any other `@ExposedToNative` class the conversions will also be declared via `DEFINE_JAVA_CONVERSION()`
+  - If the class is derived from any other `@ExposeToNative` class the conversions will also be declared via `DEFINE_JAVA_CONVERSION()`
   - If the class is used in an array `SomeClass[]` in any exposed method or field the array type (by default named `jSomeClassArray`) will be declared via `DEFINE_ARRAY_JAVA_TYPE()`
 
   To put it simply, the annotation processor will do the 'right thing'. All the necessary object types will be declared for you without you having to worry about it. All these declarations for all types will be put in a single header (by default named `type_map.h`). You can customize the header name via annotation processor options.
@@ -22,11 +22,11 @@ When this annotation is placed on the class (let's call it `SomeClass`) the foll
 
 ### Customization
 
-`@ExposedToNative` annotation has arguments that allow customization of the names of types it generates
+`@ExposeToNative` annotation has arguments that allow customization of the names of types it generates
 
 The default value is used to define a 'stem' for all the generated names. For example if you have
 ```java
-@ExposedToNative("Foo")
+@ExposeToNative("Foo")
 class SomeClass {
 ...
 }
@@ -35,7 +35,7 @@ then the instance type will become `jFoo`, the class type `Foo_class` and the cl
 
 The `typeName` parameter can be used to specifically override type name ignoring the stem. For example if you have
 ```java
-@ExposedToNative(typename="jFoo")
+@ExposeToNative(typename="jFoo")
 class SomeClass {
 ...
 }
@@ -44,7 +44,7 @@ then the instance type will become `jFoo` and the class type `SomeClass_class` i
 
 Similarly the `className` parameter allows to only override the class name.
 ```java
-@ExposedToNative(className="Foo")
+@ExposeToNative(className="Foo")
 class SomeClass {
 ...
 }
@@ -53,7 +53,7 @@ will produce `jSomeClass` and `Foo` in the header `SomeClass_class.h`
 
 Finally `header` parameter allows you to override the name of the header file generated for the class type.
 ```java
-@ExposedToNative(className="Foo.h")
+@ExposeToNative(className="Foo.h")
 class SomeClass {
 ...
 }

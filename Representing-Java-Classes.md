@@ -37,7 +37,7 @@ Note that you don't need to pass any class names in. You already declared what t
 Also note that the loading code is passed to `java_class` constructor as a lambda. The lambda will be invoked only if the class *needs* to be loaded and the constructor cannot fetch it more efficiently. 
 All instances of `java_class<T>` share the same `jclass` pointer. As long as one instance of `java_class<T>` exists all newly created ones will be able to reuse the previously loaded one.
 
-Unless you are doing something one time accessing classes on-demand as shown above is problematic, however. You risk spending time locating the class object every time this code is run. If you made a mistake you will only discover it *when* this code is run which might be a rare or hard to reproduce scenario. A better approach in almost all cases is to use *early binding*. This essentially mimics how native dynamic libraries are loaded by the OS loader. Everything is located and hooked up at once in `JNI_OnLoad` call. Let's use this approach for `jSomething` and `jSomethingElse`.
+Unless you are doing something only one time, accessing classes on-demand as shown above is problematic. You risk spending time locating the class object every time this code is run. If you made a mistake, you will only discover it *when* this code is run which might be a rare or hard to reproduce scenario. A better approach in almost all cases is to use *early binding*. This essentially mimics how native dynamic libraries are loaded by the OS loader. Everything is located and hooked up at once in `JNI_OnLoad` call. Let's use this approach for `jSomething` and `jSomethingElse`.
 
 ```cpp
 //Declare designated types to represent each class object

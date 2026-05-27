@@ -26,7 +26,7 @@ class Something
 ```
 These can be accessed in the following way
 ```cpp
-jJNIEnv * env = ...;
+JNIEnv * env = ...;
 //An instance of the class object for the Something class. See note 1 below
 java_class<jSomething> cls = ...;
 
@@ -41,7 +41,7 @@ jstring str = ...;
 
 //Now let's call methods and access fields. See note 4
 
-auto obj = ctor(env, str, 42); //See notes 5 and 6
+auto obj = ctor(env, str, 42); //See note 5
 jboolean res = someMethod(env, obj, str, 7);
 res = someStaticMethod(env, cls , str, 7);
 //non-virtual call. Need to specify class here
@@ -56,7 +56,7 @@ staticLongField.set(env, cls, val + 1);
 ```
 Notes:
 
-1. `java_class<jSomething>` represent a Java class object. It is required for initialization of any method or field object. See [[Representing Java Classes]] for more details.
+1. `java_class<jSomething>` represents a Java class object. It is required for initialization of any method or field object. See [[Representing Java Classes]] for more details.
 2. If you have made a mistake in the method type declaration (say it really returns a `jint` rather than `jboolean`) or mistyped method name the constructor of method/field object will fail with an exception at runtime.
 3. For all methods and fields except Java constructors, the last argument in their constructor calls above is the simple Java name of the method/field. You don't need to know anything about `(Ljava.lang.String;J)B` or whatever the magic incantation is in this case. There is no need to pass any name to the `java_constructor`'s constructor. The name of the Java constructor method is pre-defined and fixed so you don't need to know it or care.
 4. If you make a mistake and try to pass wrong arguments to method calls they simply won't compile. Your IDE will also likely be able to auto-complete the calls for you.

@@ -35,9 +35,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.16")
     //JNI code generator
-    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.7")
+    annotationProcessor("io.github.gershnik:smjni-jnigen-processor:3.16")
 }
 
 //JniGen settings
@@ -159,9 +159,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.16")
     //JNI code generator
-    kapt("io.github.gershnik:smjni-jnigen-processor:3.7")
+    kapt("io.github.gershnik:smjni-jnigen-processor:3.16")
 }
 
 //JniGen settings
@@ -253,9 +253,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.16")
     //JNI code generator
-    ksp("io.github.gershnik:smjni-jnigen-kprocessor:3.7")
+    ksp("io.github.gershnik:smjni-jnigen-kprocessor:3.16")
 }
 
 //JniGen settings
@@ -344,9 +344,9 @@ repositories {
 
 dependencies {
     //JNI annotations
-    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.7")
+    compileOnly("io.github.gershnik:smjni-jnigen-annotations:3.16")
     //JNI code generator
-    ksp("io.github.gershnik:smjni-jnigen-kprocessor:3.7")
+    ksp("io.github.gershnik:smjni-jnigen-kprocessor:3.16")
 }
 
 //JniGen settings

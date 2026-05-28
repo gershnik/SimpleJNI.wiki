@@ -20,7 +20,7 @@ a dedicated directory for JniGen output is **strongly recommended**.
 
 If for some reason you do not want a dedicated directory and have JniGen
 put its output in a directory mixed with other content you will have to
-clean up stale content yourself (perhaps by reading `outputs.txt` file)
+clean up stale content yourself (perhaps by reading `outputs.txt` file).
 
 
 ### smjni.jnigen.expose.extra

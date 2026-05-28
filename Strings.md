@@ -26,8 +26,12 @@ local_java_ref<jstring> str = java_string_create(env, "abcd", 2);
 
 //From a C++ object
 
-//In C++17 you can only use a UTF-8 C++ string
+//In C++17 you can only use a C++ string or a string_view
 local_java_ref<jstring> str = java_string_create(env, std::string("abcd"));
+//or
+local_java_ref<jstring> str = java_string_create(env, std::u16string(u"abcd"));
+//or
+local_java_ref<jstring> str = java_string_create(env, std::u8string(u8"abcd"));
 
 //In C++20 with ranges available you can use any contiguous range (e.g. std::basic_string, std::vector, 
 //std::basic_string_view, std::span, std::array etc.) of all the character types above
@@ -40,7 +44,7 @@ When having a Java string object you can obtain its length and extract its chara
 ```cpp
 local_java_ref<jstring> str = ...;
 jsize len = java_string_get_length(env, str);
-std::vector<jchar> buffer(len);
+std::vector<jchar> buffer(len); //you can also use char16_t
 if (len)
     java_string_get_region(env, str, 0, len, buffer.data());
 
@@ -68,7 +72,7 @@ std::ranges::copy(access, ...somewhere...);
 
 However, usage of `java_string_access` is not always a good idea. First, performance-wise `GetStringChars` never guarantees that you will get access to the underlying characters - its specification says that a copy might be made and it often is. Second, the buffer you get from `java_string_access` is read-only (remember, Java strings are immutable). In practice you often end up needing to mutate the contents and at that point you will need to make a *second* copy. Third, you have no control over memory allocation of the buffer in case the copy *is* made. If you want to use your own memory arena or allocator - tough luck. With all this in mind the simplest and most straightforward approach is the one that uses `java_string_get_region` - make your own buffer and copy into it.
 
-Finally, because it is so common there is a helper that converts a Java string to std::string (in UTF-8 encoding)
+Finally, because it is so common, there is a helper that converts a Java string to an std::string (in UTF-8 encoding)
 
 ```cpp
 auto str = java_string_create(env, "hello");

@@ -61,17 +61,23 @@ if (!obj)
 
 #### Global and weak references
 The `global_java_ref` and `weak_java_ref` behave identically to `local_java_ref` but manage global and weak JNI references respectively. They are never produced by any SimpleJNI call - you need to manually create them. Unlike `local_java_ref`, these can be class instance variables.
-The `weak_java_ref` behaves somewhat differently from other smart reference classes. Despite the fact that its template argument is `T`, when you extract a raw pointer from it, you will get a `jweak` object. When you convert it to `bool`, you will check whether the `jweak` stored inside is `nullptr` or not. In order to actually access the Java object you will need to convert it to one of the strong pointer classes *and check that the result is not null*.
+The `weak_java_ref` behaves somewhat differently from other smart reference classes. Despite the fact that its template argument is `T`, when you extract a raw pointer from it, you will get a `jweak` object. When you convert it to `bool`, you will check whether the `jweak` stored inside is `nullptr` or not. In order to actually access the Java object you will need to convert it to a local or a global reference *and check that the result is not null*.
 
 #### Conversions
-All 4 smart reference classes support automatic conversions to each other. Conversions always work when the template argument T is the same. When the argument is not the same, the conversions will work if a Java conversion between the two types is defined as described in [[Declaring Java Types#conversions]].
+The smart reference classes support conversions to each other. Generally you can convert:
+* Local to global and vice-versa
+* Local or global to auto and back
+* Auto to weak
+* Local or global to weak and back (the reverse conversion produces null if the object has been garbage-collected)
+
+The conversions are implicit if the types are the same or from a derived class to a base. They require an explicit call to convert from base to derived. See [[Declaring Java Types#conversions]] for details.
 
 #### Purpose of `auto_java_ref` class
 On occasion you might want to write a method that accepts either a local or a global smart reference class without caring what it is. In such a situation, you could of course fall back on raw `jSomething`, but doing so would prevent you from using the automatic conversions facility described above. Instead, you can use `auto_java_ref`. This smart reference class participates in all the conversions but does not perform any reference management of its own. Instead, it assumes that someone else, above in the calling hierarchy, owns the object and will dispose of it as needed. Consider:
 ```cpp
 DEFINE_JAVA_TYPE(jHashMap,    "java.util.HashMap");
 DEFINE_JAVA_TYPE(jMap,        "java.util.Map"); 
-DEFINE_JAVA_CONVERSION(jHashMap, jMap);
+DEFINE_JAVA_BASE_DERIVED(jMap, jHashMap);
 
 void bar(const auto_java_ref<jMap> & map)
 {

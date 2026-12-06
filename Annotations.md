@@ -5,7 +5,7 @@ You control JniGen output via two annotations: `@ExposeToNative` tells it which 
 This annotation should be placed on the classes that you need to make accessible from native code.
 When this annotation is placed on the class (let's call it `SomeClass`), the following things will happen:
 - A Java type (by default named `jSomeClass`) will be declared via `DEFINE_JAVA_TYPE()`
-  - If the class is derived from any other `@ExposeToNative` class, the conversions will also be declared via `DEFINE_JAVA_CONVERSION()`
+  - If the class is derived from any other `@ExposeToNative` class, these relations will also be declared via `DEFINE_JAVA_BASE_DERIVED()`
   - If the class is used in an array `SomeClass[]` in any exposed method or field, the array type (by default named `jSomeClassArray`) will be declared via `DEFINE_ARRAY_JAVA_TYPE()`
 
   To put it simply, the annotation processor will do the 'right thing'. All the necessary object types will be declared for you without you having to worry about it. All these declarations for all types will be put in a single header (by default named `type_mapping.h`). You can customize the header name via annotation processor options.

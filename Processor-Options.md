@@ -31,6 +31,12 @@ A semicolon-separated list of names of additional classes to expose (as if they 
 
 You can also use the form `name(stem)` for each name (that is, the class name followed by the desired stem in parentheses). This is equivalent to `@ExposeToNative("stem")` - see [[Annotations]] for more details.
 
+### smjni.jnigen.cpp.namespace
+
+A C++ namespace to put all the produced declarations under. This can be a simple name like "foo" or a multi-level one like "foo::bar". It must be a legal namespace name and **not** start with "::".
+
+If omitted, all declarations are placed in the global namespace.
+
 ### smjni.jnigen.output.list.name
 
 The name of a generated file that will contain a list of all other generated files. This file is useful for two purposes:

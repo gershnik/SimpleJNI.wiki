@@ -132,4 +132,18 @@ More details about implementing native Java methods and registering them can be 
 Also note that the structure of `ClassOfSomething` is extremely regular, corresponding in a straightforward manner to the declaration of the Java class `Something` it represents. This makes it easy to write for any Java class you need in your code. SimpleJNI provides a tool - JniGen - to automatically generate code like this from annotations on your Java classes.
 
 
+`java_class` instances can be used to perform a dynamic cast of a given Java pointer or smart reference to that class.
+
+```cpp
+JNIEnv * env = ...;
+local_java_ref<jBase> obj = ...;
+auto & derived_class = java_classes::get<Derived>();
+
+//Returns null if obj is null or is not actually a Derived
+local_java_ref<jDerived> derived = jdynamic_cast(env, derived_class, obj);
+if (derived)
+{
+    ...
+}
+```
 

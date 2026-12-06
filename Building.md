@@ -23,7 +23,7 @@ With modern CMake, the easiest way to use this library is:
 include(FetchContent)
 FetchContent_Declare(SimpleJNI
     GIT_REPOSITORY https://github.com/gershnik/SimpleJNI.git
-    GIT_TAG        <desired tag like 3.18>
+    GIT_TAG        <desired tag like 4.0>
 )
 FetchContent_MakeAvailable(SimpleJNI)
 ...

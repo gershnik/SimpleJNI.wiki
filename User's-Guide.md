@@ -27,7 +27,7 @@ is assumed for all sample code in this guide.
 **[[Obtaining JNIEnv]]**  
 **[[Initialization]]**  
 **[[Strings]]**  
-**[[Arrays]]**
-**[[Direct Buffers]]**
-**[[Booleans]]**
-**[[Sizes]]**
+**[[Arrays]]**  
+**[[Direct Buffers]]**  
+**[[Booleans]]**  
+**[[Sizes]]**  

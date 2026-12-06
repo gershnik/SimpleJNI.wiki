@@ -1,7 +1,7 @@
-On the most basic level to use JniGen you need to
-1. Configure its annotation processor to run. This can be either during Java or Kotlin compilation or separately but must happen before C++ compilation
+On the most basic level, to use JniGen you need to:
+1. Configure its annotation processor to run. This can happen either during Java or Kotlin compilation or separately, but it must happen before C++ compilation
 2. Use its annotations in your Java code
-3. Include generated headers in your C++ code
+3. Include the generated headers in your C++ code
 
 ## Maven packages
 
@@ -12,9 +12,9 @@ On the most basic level to use JniGen you need to
 * **Java/KAPT Annotation processor Artifact Id**: `smjni-jnigen-processor`
 * **KSP Annotation processor Artifact Id**: `smjni-jnigen-kprocessor`
 
-## Configuring annotation processor 
+## Configuring the annotation processor 
 
-The instructions below are for Gradle. If you use something else to build your Java code you will need to figure out the equivalent steps.
+The instructions below are for Gradle. If you use something else to build your Java code, you will need to figure out the equivalent steps.
 
 ### Android: pure Java codebase 
 
@@ -23,7 +23,7 @@ The instructions below are for Gradle. If you use something else to build your J
 <summary>Code (Groovy)</summary>
 
  \
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/java/app/build.gradle) in `samples/android/java`
+For a complete example, see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/java/app/build.gradle) in `samples/android/java`
 
 
 ```groovy
@@ -69,7 +69,7 @@ android {
     }
 }
 
-//The following makes Gradle rebuild Java compilation (and so run annotation processor)
+//The following makes Gradle rebuild Java compilation (and so run the annotation processor)
 //when any of the generated files are missing
 
 //Use this for AGP < 9
@@ -124,7 +124,7 @@ task cleanJNIHeaders(type: Delete) {
 }
 clean.dependsOn cleanJNIHeaders
 
-//Make Java compilation (and JniGen code generation) run before CMake build
+//Make Java compilation (and JniGen code generation) run before the CMake build
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
@@ -148,7 +148,7 @@ tasks.whenTaskAdded { theTask ->
 <summary>Code (Groovy)</summary>
 
  \
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-kapt/app/build.gradle) in `samples/android/kotlin-kapt`
+For a complete example, see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-kapt/app/build.gradle) in `samples/android/kotlin-kapt`
 
 ```groovy
 
@@ -169,7 +169,7 @@ def jniGenProps = new Object() {
     //Where to put the generated files
     //Make sure there is nothing else in that folder (it shouldn't even exist). 
     //This will allow removal of stale files
-    def generatedPath = "src/main/cpp/generated"
+    def generatedPath = file("src/main/cpp/generated").absolutePath
 
     //Name of the file listing all other generated files 
     def outputListName = "outputs.txt"
@@ -189,12 +189,12 @@ kapt {
     }
 }
 
-//This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
+//This makes Gradle rebuild Kotlin compilation (and so run the annotation processor)
 //when any of the generated files are missing
 //Note: use org.jetbrains.kotlin.gradle.tasks.KotlinCompile instead of 
 //      org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask for older
-//      versions of kotlin-gradle-plugin plugin 
-tasks.withType(org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask).all {
+//      versions of kotlin-gradle-plugin 
+tasks.withType(org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask).configureEach {
     outputs.upToDateWhen {
 
         def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
@@ -218,7 +218,7 @@ task cleanJNIHeaders(type: Delete) {
 }
 clean.dependsOn cleanJNIHeaders
 
-//Make KAPT (and so JniGen code generation) run before CMake build
+//Make KAPT (and so JniGen code generation) run before the CMake build
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
@@ -239,10 +239,10 @@ tasks.whenTaskAdded { theTask ->
 
 <details>
 
-<summary>Groovy</summary>
+<summary>Code (Groovy)</summary>
 
  \
-For a complete example see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp/app/build.gradle) in `samples/android/kotlin-ksp`
+For a complete example, see [build.gradle](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp/app/build.gradle) in `samples/android/kotlin-ksp`
 
 ```groovy
 
@@ -280,14 +280,14 @@ ksp {
     arg("smjni.jnigen.expose.extra", jniGenProps.additionalClasses.join(";").toString())
 }
 
-//This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
+//This makes Gradle rebuild Kotlin compilation (and so run the annotation processor)
 //when any of the generated files are missing
 //Note: use 
 //      org.jetbrains.kotlin.gradle.tasks.KotlinCompile or
 //      com.google.devtools.ksp.gradle.KspTaskJvm instead of 
 //      com.google.devtools.ksp.gradle.KspAATask
 //      for older versions of KSP
-tasks.withType(com.google.devtools.ksp.gradle.KspAATask).all {
+tasks.withType(com.google.devtools.ksp.gradle.KspAATask).configureEach {
     outputs.upToDateWhen {
 
         def jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
@@ -311,7 +311,7 @@ task cleanJNIHeaders(type: Delete) {
 }
 clean.dependsOn cleanJNIHeaders
 
-//Make KSP (and so JniGen code generation) run before CMake build
+//Make KSP (and so JniGen code generation) run before the CMake build
 tasks.whenTaskAdded { theTask ->
     def match = theTask.name =~ ~/^(?:build|configure)CMake(.*)$/
     if (match) {
@@ -330,10 +330,10 @@ tasks.whenTaskAdded { theTask ->
 
 <details>
 
-<summary>Kotlin</summary>
+<summary>Code (Kotlin)</summary>
 
  \
-For a complete example see [build.gradle.kts](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp-kts/app/build.gradle.kts) in `samples/android/kotlin-ksp-kts`
+For a complete example, see [build.gradle.kts](https://github.com/gershnik/SimpleJNI/blob/master/samples/android/kotlin-ksp-kts/app/build.gradle.kts) in `samples/android/kotlin-ksp-kts`
 
 
 ```kotlin
@@ -372,12 +372,14 @@ ksp {
     arg("smjni.jnigen.expose.extra", jniGenProps.additionalClasses.joinToString(";"))
 }
 
-//This makes Gradle rebuild Kotlin compilation (and so run annotation processor)
+//This makes Gradle rebuild Kotlin compilation (and so run the annotation processor)
 //when any of the generated files are missing
-//Note: use org.jetbrains.kotlin.gradle.tasks.KotlinCompile instead of
-//      com.google.devtools.ksp.gradle.KspTaskJvm for older 
-//      versions of kotlin-gradle-plugin
-tasks.withType<com.google.devtools.ksp.gradle.KspTaskJvm> {
+//Note: use 
+//      org.jetbrains.kotlin.gradle.tasks.KotlinCompile or
+//      com.google.devtools.ksp.gradle.KspTaskJvm instead of 
+//      com.google.devtools.ksp.gradle.KspAATask
+//      for older versions of KSP
+tasks.withType<com.google.devtools.ksp.gradle.KspAATask>().configureEach {
     outputs.upToDateWhen utd@{
 
         val jniGenOutputList = file("${jniGenProps.generatedPath}/${jniGenProps.outputListName}")
@@ -405,7 +407,7 @@ tasks.named("clean") {
     dependsOn("cleanJNIHeaders")
 }
 
-//Make KSP (and so JniGen code generation) run before CMake build
+//Make KSP (and so JniGen code generation) run before the CMake build
 tasks.whenTaskAdded {
     val match = Regex("""^(?:build|configure)CMake([^\[]*).*$""").matchEntire(name)
     if (match != null) {
